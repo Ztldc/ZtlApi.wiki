@@ -17,7 +17,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
 ```
 
 * 1 [系统](#系统)
- * 获取jar版本(#获取jar版本)
+ * [获取jar版本](#获取jar版本)
 * 2 [时间](#时间)
 * 3 [显示](#显示)
 * 4 [网络](#网络)
