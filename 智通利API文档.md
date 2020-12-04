@@ -26,10 +26,11 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
 * 7 [其他](#其他)
 
 #系统
-##获取jar版本
- 函数：public String getJARVersion()
- 描述：获取 jar 版本号
- 用途：当用户拿到的 jar 版本和厂家公布的 jar 不一致时，建议更新。
+##获取jar版本<br>
+ 函数：public String getJARVersion()<br>
+ 描述：获取 jar 版本号<br>
+ 用途：当用户拿到的 jar 版本和厂家公布的 jar 不一致时，建议更新。<br>
+
 #时间
 #显示
 #网络
