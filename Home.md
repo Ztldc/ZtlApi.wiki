@@ -1,1 +1,3 @@
-Welcome to the ZtlApi wiki!
+##API文档
+
+[链接](智通利API文档)
