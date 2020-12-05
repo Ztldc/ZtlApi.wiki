@@ -479,7 +479,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  示例：
 ```java
  //打开【系统设置】界面
- ZtlManager.GetInstance.startActivity("com.android.settings","com.android.settin gs.Settings");
+ ZtlManager.GetInstance.startActivity("com.android.settings","com.android.settings.Settings");
 ```
 
  ## 静默安装APK
