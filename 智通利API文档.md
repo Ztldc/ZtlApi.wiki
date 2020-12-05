@@ -448,7 +448,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  示例：
 ```java
  //设置【系统设置】为开机自启动
- ZtlManager.GetInstance.setBootPackageActivity("com.android.settings","com.andro id.settings.Settings");
+ ZtlManager.GetInstance.setBootPackageActivity("com.android.settings","com.android.settings.Settings");
 ```
 
  ## 获取开机自启动APP包名
