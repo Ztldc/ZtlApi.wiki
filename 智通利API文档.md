@@ -9,7 +9,7 @@ import ZtlApi.ZtlManager;
 ```java
 ZtlManager.GetInstance().setContext(MainActivity.this);
 或
-ZtlManager.GetInstance().setContext( getApplicationContext() );
+ZtlManager.GetInstance().setContext(getApplicationContext());
 ```
 * 3.开始调用其他API 比如
 ```java
@@ -192,7 +192,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
 
  函数：public long getTotalInternalMemorySize()<br>
  描述：获取内部存储空间总大小，相当于电脑的硬盘空间大小<br>
- 用途：可以写一些监听内存的代码，转换 GB 需要将返回的结果/1024/1024/1024
+ 用途：可以写一些监听内存的代码，转换 GB 需要将返回的结果/1024/1024/1024<br>
  示例：
 ```java
  long MemorySize = ZtlManager.GetInstance().getTotalInternalMemorySize();//MemorySize 为获取到设备内部存储大小(字节)
@@ -202,7 +202,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
 
  函数：public long getFreeMemorySize()<br>
  描述：获取剩余的运行内存<br>
- 用途：可用于监听 app 内存使用情况，用来查看是否有内存泄漏。接口返回的是字节，转换 GB 需要/1024/1024/1024
+ 用途：可用于监听 app 内存使用情况，用来查看是否有内存泄漏。接口返回的是字节，转换 GB 需要/1024/1024/1024<br>
  示例：
 ```java
  long FreeMemorySize = ZtlManager.GetInstance().getFreeMemorySize();//FreeMemorySize 为获取到的剩余运行内存(字节)
@@ -241,8 +241,9 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  函数：public void sleep()<br>
  描述：设置 Android 系统进入休眠状态<br>
  备注：需系统固件支持。 验证方法见文末附注。<br>
- 说明：使用该接口不需要权限。在休眠状态下需定时执行唤醒语句，否则需要重启机器才能 唤醒。注意：如果需要休眠后，要使当前 activity 继续运行，则需添加权限，并且需要添加权限： <uses-permission android:name="android.permission.WAKE_LOCK" /> 
-然后在 activity 里写： getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);<br>
+ 说明：使用该接口不需要权限。在休眠状态下需定时执行唤醒语句，否则需要重启机器才能唤醒。<br>
+ 注意：如果需要休眠后，要使当前 activity 继续运行，则需添加权限： <uses-permission android:name="android.permission.WAKE_LOCK" /> <br>
+ 然后在 activity 里写： getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);<br>
  示例：
 ```java
  //Android 设备进入休眠状态
@@ -253,7 +254,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
 
  函数：public void awake()<br>
  描述：设置 Android 系统从休眠状态进入唤醒状态<br>
- 备注：需系统固件支持。 验证方法见文末附注。
+ 备注：需系统固件支持。 验证方法见文末附注。<br>
  示例：
 ```java
  //Android 设备从休眠进入唤醒状态
@@ -264,8 +265,8 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
 
  函数：public void shutdown()<br>
  描述：使 Android 系统进入关机状态。<br>
- 备注：需系统固件支持。 验证方法见文末附注。
- 注意：在 OTG 连接到电脑的情况下，会导致关机变重启
+ 备注：需系统固件支持。 验证方法见文末附注。<br>
+ 注意：在 OTG 连接到电脑的情况下，会导致关机变重启<br>
  示例：
 ```java
  //Android 系统进入关机状态
@@ -276,9 +277,9 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
 
  函数：public void reboot(int delay)<br>
  描述：重启 Android 系统<br>
- 备注：需系统固件支持。 验证方法见文末附注。
- 参数说明：delay：传入延迟时间，如不需要延迟，传入0即可
- 注意：在 OTG 连接到电脑的情况下，会导致关机变重启
+ 备注：需系统固件支持。 验证方法见文末附注。<br>
+ 参数说明：delay：传入延迟时间，如不需要延迟，传入0即可<br>
+ 注意：在 OTG 连接到电脑的情况下，会导致关机变重启<br>
  示例：
 ```java
  //10 秒后进入重启
@@ -289,7 +290,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
 
  函数：public void startScreenShot(String path,String fileName)<br>
  描述：截取当前屏幕并保存到指定路径<br>
- 参数说明：path：保存截图路径。fileName：文件名，后缀名需要为.png
+ 参数说明：path：保存截图路径。fileName：文件名，后缀名需要为.png<br>
  示例：
 ```java
  //截取当前屏幕保存到/sdcard/1.png
@@ -300,8 +301,8 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
 
  函数：public void setLauncher(String pkgage,String Activity)<br>
  描述：设置 Android 系统桌面，需要设置的 APP 必须已存在，否则设置不成功，且不报错。如果需要恢复成默认桌面，参数传入 null 即可。<br>
- 备注：需系统固件支持。 验证方法见文末附注。
- 参数说明：path：保存截图路径。fileName：文件名，后缀名需要为.png
+ 备注：需系统固件支持。 验证方法见文末附注。<br>
+ 参数说明：path：保存截图路径。fileName：文件名，后缀名需要为.png<br>
  示例：
 ```java
  /** 注意：设置的程序需要有以下属性成为桌面程序：
@@ -316,7 +317,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
 
  函数：public boolean isAppExist(String pkgName)<br>
  描述：判断包名对应的 APP 是否存在设备中<br>
- 参数说明：pkgName：需要判断的APP包名。boolean：返回值，true = 存在； false = 不存在。
+ 参数说明：pkgName：需要判断的APP包名。boolean：返回值，true = 存在； false = 不存在。<br>
  示例：
 ```java
  boolean isAPPExist = ZtlManager.GetInstance().isAppExist(pkgName);//isAPPExist 为判断 APP 是否存在的返回值
@@ -326,7 +327,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
 
  函数：public void resetSystem()<br>
  描述：Android 系统恢复出厂设置<br>
- 备注：需系统固件支持。 验证方法见文末附注。
+ 备注：需系统固件支持。 验证方法见文末附注。<br>
  示例：
 ```java
  //Android 设备恢复出厂设置
@@ -398,7 +399,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  ## OTG功能开关
 
  函数：public boolean setUSBtoPC(boolean toPC)<br>
- 描述：设置 Android 设备 OTG 口连接状态。开，电脑才能识别这个设备。关就没有。开的时 候可以通过 android studio 或者别的方式看 logcat，方便调试，发布，等。但是发布后， 推荐关闭。避免第三方 apk 安装或者系统信息被非法读取。如电脑识别不到 USB 连接时，请 点击设备中的：设置/关于设备/版本号，开启开发者模式，当屏幕下方提示您已处于开发者 模式时，返回设置界面，在下方会开启一个开发者选项，进入开发者选项，在调试中开启 USB 调试状态即可。<br>
+ 描述：设置 Android 设备 OTG 口连接状态。开，电脑才能识别这个设备。关就没有。开的时候可以通过 android studio 或者别的方式看 logcat，方便调试，发布等。但是发布后，推荐关闭。避免第三方 apk 安装或者系统信息被非法读取。如电脑识别不到 USB 连接时，请连续点击设备中的：设置/关于设备/版本号，开启开发者模式，当屏幕下方提示您已处于开发者模式时，返回设置界面，在下方会开启一个开发者选项，进入开发者选项，在调试中开启 USB 调试状态即可。<br>
  参数说明：toPC：true：连接到PC；false：不连接PC<br>
  示例：
 ```java
@@ -702,7 +703,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  函数：public void setSchedulePowerOff(int hour, int minute, boolean enableSchedulPowerOff)<br>
  描述：设置 Android 系统定时关机，有效期为每天<br>
  参数说明：hour：时(0 <= hour < 24)；minute：分(0 <= minute < 60);enableSchedulPowerOn:使能/关闭定时关机<br>
- 备注：使能或者关闭定时开关机功能，直接设置第三个参数为true(使能)/false(关闭)
+ 备注：使能或者关闭定时开关机功能，直接设置第三个参数为true(使能)/false(关闭)<br>
  示例：
 ```java
  //设置 Android 设备 12：10 每天定时关机
@@ -714,7 +715,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  函数：public void setSchedulePowerOn(int hour, int minute, boolean enableSchedulPowerOn)<br>
  描述：设置 Android 系统定时开机，有效期为每天<br>
  参数说明：hour：时(0 <= hour < 24)；minute：分(0 <= minute < 60);enableSchedulPowerOn:使能/关闭定时开机<br>
- 备注：使能或者关闭定时开关机功能，直接设置第三个参数为true(使能)/false(关闭)
+ 备注：使能或者关闭定时开关机功能，直接设置第三个参数为true(使能)/false(关闭)<br>
  示例：
 ```java
  //设置 Android 设备 12：11 每天定时开机
@@ -878,7 +879,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  函数：public void setDisplayOrientation(int rotation)<br>
  描述：设置 Android 系统显示方向<br>
  备注：一般用于固件默认方向和实际屏幕不一致时使用。当 app 需要适应屏幕方向时，推荐 app 做处理而不是旋转整个系统。<br>
- 参数说明：rotation：0：0度；90：90度(默认角度旋转90度)；180：180度(默认角度旋转180度)；270：270度(默认角度旋转270度)。
+ 参数说明：rotation：0：0度；90：90度(默认角度旋转90度)；180：180度(默认角度旋转180度)；270：270度(默认角度旋转270度)。<br>
  示例：
 ```java
  //设置 Android 系统屏幕方向旋转 90 度
@@ -889,7 +890,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
 
  函数：public int getDisplayOrientation()<br>
  描述：获取 Android 系统屏幕显示方向<br>
- 参数说明：返回值：0：当前屏幕方向为0度；90：当前屏幕方向为90度；180：当前屏幕方向为180度；270：当前屏幕方向为270度。
+ 参数说明：返回值：0：当前屏幕方向为0度；90：当前屏幕方向为90度；180：当前屏幕方向为180度；270：当前屏幕方向为270度。<br>
  示例：
 ```java
  int rotation = ZtlManager.GetInstance().getDisplayOrientation(); //rotation 为获取到的 Android 系统屏幕显示方向
@@ -911,7 +912,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
 
  函数：public int getTouchOrientation()<br>
  描述：获取 Android 设备触摸方向<br>
- 参数说明：返回值：0：当前触摸方向为0度；90：当前触摸方向为90度；180：当前触摸方向为180度；270当前触摸方向为270度；
+ 参数说明：返回值：0：当前触摸方向为0度；90：当前触摸方向为90度；180：当前触摸方向为180度；270当前触摸方向为270度；<br>
  示例：
 ```java
  int TpOrientation = ZtlManager.GetInstance().getTouchOrientation(); //TpOrientation 为获取到的 Android 系统触摸方向
@@ -932,7 +933,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
 
  函数：public void setScreenMode(String mode)<br>
  描述：设置 Android 系统输出分辨率，系统将进入重启。(重启生效)<br>
- 说明：此接口适用于 lvds，替换屏参的一种方式。
+ 说明：此接口适用于 lvds，替换屏参的一种方式。<br>
  参数说明：mode：需要设置的分辨率，具体参考系统支持的分辨率。<br>
  示例：
 ```java
@@ -1048,8 +1049,8 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
 
  函数：public void setEthIP(boolean bStatic, String ip, String mask, String gate， String dns, String dns2)<br>
  描述：设置 Android 设备以太网模式与配置信息，如以太网 ip 地址等。<br>
- 备注：需系统固件支持。 验证方法见文末附注。
- 说明：如果需要设置动态获取，第一个参数传入false，其他参数传入null即可。
+ 备注：需系统固件支持。 验证方法见文末附注。<br>
+ 说明：如果需要设置动态获取，第一个参数传入false，其他参数传入null即可。<br>
  参数说明：bStatic：true：静态地址；false：动态获取。ip：需要设置的IP地址。mask：需要设置的子网掩码。gate：需要设置的网关。dns：需要设置的dns1。dns2：需要设置的dns2。<br>
  示例：
 ```java
@@ -1061,8 +1062,8 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
 
  函数：public void setWifiIP(String ssid, String psw, boolean bStatic, String ip, String mask, String gate, String dns, String dns2)<br>
  描述：设置 Android 设备 wifi 配置信息，如：ip 地址等。<br>
- 备注：需系统固件支持。 验证方法见文末附注。
- 说明：如果未连接 wifi，第一个第二个参数传入 wifi 名称和密码会自动连接该 wifi。
+ 备注：需系统固件支持。 验证方法见文末附注。<br>
+ 说明：如果未连接 wifi，第一个第二个参数传入 wifi 名称和密码会自动连接该 wifi。<br>
  参数说明：ssid：wifi名称。psw：wifi密码。bStatic：true：静态地址；false：动态获取。ip：需要设置的IP地址。mask：需要设置的子网掩码。gate：需要设置的网关。dns：需要设置的dns1。dns2：需要设置的dns2。<br>
  示例：
 ```java
@@ -1074,7 +1075,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
 
  函数：public void enable4GReset(boolean bEnable)<br>
  描述：启用或禁用 4G 模块断线自动重连。<br>
- 备注：需系统固件支持。 验证方法见文末附注。一般用于没有 4G 模块掉线自动重连的固件。批量生产请在 build.prop 中添加：persist.ztl.4greset=0/1
+ 备注：需系统固件支持。 验证方法见文末附注。一般用于没有 4G 模块掉线自动重连的固件。批量生产请在 build.prop 中添加：persist.ztl.4greset=0/1<br>
  参数说明：bEnable：true：使能4G模块掉线重连；false：不使能4G模块掉线重连。<br>
  示例：
 ```java
@@ -1086,7 +1087,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
 
  函数：public void enable4GReset(boolean bEnable)<br>
  描述：启用或禁用 4G 模块断线自动重连。<br>
- 备注：需系统固件支持。 验证方法见文末附注。一般用于没有 4G 模块掉线自动重连的固件。批量生产请在 build.prop 中添加：persist.ztl.4greset=0/1
+ 备注：需系统固件支持。 验证方法见文末附注。一般用于没有 4G 模块掉线自动重连的固件。批量生产请在 build.prop 中添加：persist.ztl.4greset=0/1<br>
  参数说明：bEnable：true：使能4G模块掉线重连；false：不使能4G模块掉线重连。<br>
  示例：
 ```java
@@ -1185,7 +1186,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
 
  函数：public void setGpioValue(String port, int value)<br>
  描述：将对应的 GPIO 设置为输出模式，并设置输出电平<br>
- 备注：这只是个简易接口，为 了更方便控制 GPIO 对象和提高执行效率，推荐使用 Gpio 类。
+ 备注：这只是个简易接口，为 了更方便控制 GPIO 对象和提高执行效率，推荐使用 Gpio 类。<br>
  参数说明：port：GPIO口，具体IO口号参考IO口对应列表；value：1：输出高电平；0：输出低电平<br>
  示例：
 ```java
@@ -1339,7 +1340,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  函数：public String[] getCPUFreq()<br>
  描述：获取 Android 系统 CPU 可用频率<br>
  备注：需系统固件支持。 验证方法见文末附注。<br>
- 参数说明：返回值：获取Android系统CPU可用频率。
+ 参数说明：返回值：获取Android系统CPU可用频率。<br>
  示例：
 ```java
  String[] CPUFreq = ZtlManager.GetInstance().getCPUFreq();// CPUFreq 为CPU可用频率列表
@@ -1350,7 +1351,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  函数：public void setCPUFreq(String cpuFreq)<br>
  描述：设置 Android 系统 CPU 频率<br>
  备注：必须是 getCPUFreq 返回的值其中一个。否则不起作用。设置过低可能会导致系统很卡。<br>
- 参数说明：cpuFreq：设置Android系统CPU频率。
+ 参数说明：cpuFreq：设置Android系统CPU频率。<br>
  示例：
 ```java
  //设置CPU频率为108000。
@@ -1359,5 +1360,6 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
 
 # 附注
  ## 需要验证系统是否支持的API验证方法
- 1：使用adb命令：adb shell pm path com.dc.ztlhelper
-    如果出现：package:/data/app/com.dc.ztlhelper-1/base.apk，则系统支持。如果为空，请联系厂家技术支持。
+ 1：使用adb命令：adb shell pm path com.dc.ztlhelper<br>
+    如果出现：package:/data/app/com.dc.ztlhelper-1/base.apk，则系统支持。<br>
+    如果为空，请联系厂家技术支持。
