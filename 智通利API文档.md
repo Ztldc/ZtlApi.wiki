@@ -241,7 +241,8 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  函数：public void sleep()<br>
  描述：设置 Android 系统进入休眠状态<br>
  备注：需系统固件支持。 验证方法见文末附注。<br>
- 说明：使用该接口不需要权限。在休眠状态下需定时执行唤醒语句，否则需要重启机器才能 唤醒。注意：如果需要休眠后，要使当前 activity 继续运行，则需添加权限，并且需要添 加权限： <uses-permission android:name="android.permission.WAKE_LOCK" /> 然后在 activity 里写： getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);<br>
+ 说明：使用该接口不需要权限。在休眠状态下需定时执行唤醒语句，否则需要重启机器才能 唤醒。注意：如果需要休眠后，要使当前 activity 继续运行，则需添加权限，并且需要添加权限： <uses-permission android:name="android.permission.WAKE_LOCK" /> 
+然后在 activity 里写： getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);<br>
  示例：
 ```java
  ZtlManager.GetInstance.sleep();//Android 设备进入休眠状态
@@ -305,9 +306,1064 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  ZtlManager.GetInstance.setLauncher("com.ztl.test","com.ztl.test.MainActivity");// 替换 Android 系统桌面为 test 的 MainActivity
 ```
 
+ ## 判断包名对应的 APP 是否存在
+
+ 函数：public boolean isAppExist(String pkgName)<br>
+ 描述：判断包名对应的 APP 是否存在设备中<br>
+ 参数说明：pkgName：需要判断的APP包名。boolean：返回值，true = 存在； false = 不存在。
+ 示例：
+```java
+ boolean isAPPExist = ZtlManager.GetInstance().isAppExist(pkgName);//isAPPExist 为判断 APP 是否存在的返回值
+```
+
+ ## 恢复出厂设置
+
+ 函数：public void resetSystem()<br>
+ 描述：Android 系统恢复出厂设置<br>
+ 备注：需系统固件支持。 验证方法见文末附注。
+ 示例：
+```java
+ ZtlManager.GetInstance().resetSystem();//Android 设备恢复出厂设置
+```
+
+ ## 打开设置界面
+
+ 函数：public void startSettings()<br>
+ 描述：打开系统设置界面<br>
+ 示例：
+```java
+ ZtlManager.GetInstance().startSettings();//打开系统设置界面
+```
+
+ ## 打开wifi界面
+
+ 函数：public void startWifiSettings()<br>
+ 描述：打开系统 Wifi 设置界面<br>
+ 示例：
+```java
+ ZtlManager.GetInstance().startWifiSettings();//打开 Android 系统 Wifi 设置界面
+```
+
+ ## 打开/关闭导航栏与状态栏
+
+ 函数：public void openSystemBar(boolean bOpen)<br>
+ 描述：是否已打开 Android 设备导航栏与状态栏<br>
+ 参数说明：bOpen:传入 true(显示)或 false(隐藏)即可<br>
+ 示例：
+```java
+ ZtlManager.GetInstance().openSystemBar(true);//设置 Android 设备打开导航栏与状态栏
+```
+
+ ## 获取当前导航栏状态
+
+ 函数：public boolean isSystemBarOpen()<br>
+ 描述：是否已打开 Android 设备导航栏与状态栏<br>
+ 参数说明：返回值：true：显示；false：隐藏<br>
+ 示例：
+```java
+ boolean isSystemBarOpen = ZtlManager.GetInstance().isSystemBarOpen();//isSystemBarOpen 为导航栏与状态栏显示状态
+```
+
+ ## 设置USB调试状态
+
+ 函数：public void openUsbDebug(boolean bOpen)<br>
+ 描述：设置 Android 设备 USB 调试状态<br>
+ 参数说明：返回值：true：打开USB调试；false：关闭USB调试<br>
+ 示例：
+```java
+ ZtlManager.GetInstance().openUsbDebug(true);//设置 Android 设备 USB 调试打开
+```
+
+ ## 获取USB调试状态
+
+ 函数：public boolean isUsbDebugOpen()<br>
+ 描述：判断 Android 系统 USB 调试是否已打开<br>
+ 参数说明：返回值：true：USB调试已打开；false：USB调试未打开<br>
+ 示例：
+```java
+ boolean isUsbDebugOpen = ZtlManager.GetInstance().isUsbDebugOpen();//isUsbDebugOpen 为 USB 调试口状态
+```
+
+ ## OTG功能开关
+
+ 函数：public boolean setUSBtoPC(boolean toPC)<br>
+ 描述：设置 Android 设备 OTG 口连接状态。开，电脑才能识别这个设备。关就没有。开的时 候可以通过 android studio 或者别的方式看 logcat，方便调试，发布，等。但是发布后， 推荐关闭。避免第三方 apk 安装或者系统信息被非法读取。如电脑识别不到 USB 连接时，请 点击设备中的：设置/关于设备/版本号，开启开发者模式，当屏幕下方提示您已处于开发者 模式时，返回设置界面，在下方会开启一个开发者选项，进入开发者选项，在调试中开启 USB 调试状态即可。<br>
+ 参数说明：toPC：true：连接到PC；false：不连接PC<br>
+ 示例：
+```java
+ ZtlManager.GetInstance().setUSBtoPC(true);// 设置 Android 设备打开 OTG 调试口
+```
+
+ ## 获取OTG口连接状态
+
+ 函数：public boolean getUSBtoPC()<br>
+ 描述：获取 Android 设备 OTG 口连接状态<br>
+ 参数说明：返回值：true：OTG口已打开；false：OTG口未打开<br>
+ 示例：
+```java
+ boolean USBconnectPC = ZtlManager.GetInstance().getUSBtoPC();// USBconnectPC 为 OTG 口状态
+```
+
+ ## 设置生成序列号
+
+ 函数：public void setBuildSerial(String sn)<br>
+ 描述：设置 Android 设备序列号。这个对应的是 Build.SERIAL。一般用于微信刷脸设置主板序列号用<br>
+ 参数说明：sn：设置Android设备序列号<br>
+ 示例：
+```java
+ ZtlManager.GetInstance().setBuildSerial("ztl-dz-test");//设置 Android 设备序列号为"ztl-dz-test"
+```
+
+ ## 获取生成的序列号
+
+ 函数：public String getBuildSerial()<br>
+ 描述：获取 Android 设备生成的序列号<br>
+ 参数说明：返回值：获取Android设备生成的序列号<br>
+ 示例：
+```java
+ String sn = ZtlManager.GetInstance().getBuildSerial();//sn 为获取到的 Android 设备生成的序列号
+```
+
+ ## 设置开机自启动
+
+ 函数：public void setBootPackageActivity(String pkgName,String pkgActivity)<br>
+ 描述：设置 Android 系统开机自启动 APP 包名和 类名<br>
+ 用途：如果嫌广播自启动麻烦，则可调用此接口。但这个接口和广播自启动一样，需要程序 启动一次。如果是生产环境中需要大批量多机器部署，则不现实。此时，可通过厂家发布固 件内置 app，并将该 app 自启动。此 api 只支持一个 app。多次设置，只有最后一次设置有 效。弊端：修改 build.prop 内置成系统应用(system/app 目录下)无法通过正常安装更新版 本。<br>
+ 参数说明：pkgName：APP包名；pkgActivity：APP类名<br>
+ 示例：
+```java
+ //设置【系统设置】为开机自启动
+ ZtlManager.GetInstance.setBootPackageActivity("com.android.settings","com.andro id.settings.Settings");
+```
+
+ ## 获取开机自启动APP包名
+
+ 函数：public String getBootPackageName()<br>
+ 描述：获取 Android 设备开机自启动的 APP 包名<br>
+ 参数说明：返回值：自启动APP包名<br>
+ 示例：
+```java
+ String pkgName = ZtlManager.GetInstance.getBootPackageName();//pkgName 为获取到的开机自启动 APP 包名
+```
+
+ ## 获取设置的开机自启动APP的类名
+
+ 函数：public String getBootPackageActivity()<br>
+ 描述：获取 Android 设备开机自启动的 APP 中的类名<br>
+ 参数说明：返回值：自启动APP类名<br>
+ 示例：
+```java
+ String pkgActivity = ZtlManager.GetInstance.getBootPackageActivity();//pkgActivity 为获取到的开机自启动 APP 的 Activity 类名
+```
+
+ ## 启动另一个APP
+
+ 函数：public void startActivity(String pkgName,String pkgActivity)<br>
+ 描述：启动另一个 APP，标准做法的一种封装，更易于使用。<br>
+ 参数说明：pkgName：要启动的APP包名；pkgActivity：要启动的APP类名<br>
+ 示例：
+```java
+ //打开【系统设置】界面
+ ZtlManager.GetInstance.startActivity("com.android.settings","com.android.settin gs.Settings");
+```
+
+ ## 静默安装APK
+
+ 函数：public void installAppSilent(String filePath)<br>
+ 描述：静默安装指定路径的 APK 文件<br>
+ 备注：仅限于有 root 权限的固件使用。比如微信刷脸就不适用。没有 root 权限的用户可以调用如下接口完成此功能：InstallApp()、installAppAndStartUp()、installAppSilentAndRebootSystem()。<br>
+ 参数说明：filePath：APK文件路径。<br>
+ 示例：
+```java
+ //静默安装 test.apk
+ ZtlManager.GetInstance().installAppSilent("/sdcard/test.apk");
+```
+
+ ## 静默安装APK(无需root权限)
+
+ 函数：public void installApp(String filePath)<br>
+ 描述：静默安装指定路径的 APK 文件<br>
+ 备注：需系统固件支持。 验证方法见文末附注。<br>
+ 参数说明：filePath：APK文件安装路径。<br>
+ 示例：
+```java
+ //静默安装 /sdcard/test.apk
+ ZtlManager.GetInstance().installApp("/sdcard/test.apk");
+```
+
+ ## 卸载APP
+
+ 函数：public void uninstallAppSilent(String packageName)<br>
+ 描述：卸载指定包名的 APP<br>
+ 参数说明：packageName：指定APP包名。<br>
+ 示例：
+```java
+ //卸载包名为 com.dc.test 的apk
+ ZtlManager.GetInstance().uninstallAppSilent("com.dc.test");
+```
+
+ ## 静默安装APK并且重启系统
+
+ 函数：public void installAppSilentAndRebootSystem(String filePath,int reboot_in_sec)<br>
+ 备注：需系统固件支持。 验证方法见文末附注。<br>
+ 描述：静默安装 APK 并且重启 Android 系统。如果是广播自启动的程序， 有 可 能 会 重 启 后 无 法 正 常 启 动 。 所 以 除 非 必 须 重 启 系 统 ， 否 则 推 荐 使 用 installAppAndStartUp()。<br>
+ 参数说明：filePath：APK所在路径；reboot_in_sec:安装开始时延迟多少秒后重启系统。<br>
+ 示例：
+```java
+ //安装/sdcard/目录下的test.apk，并且在10秒后重启安卓系统
+ ZtlManager.GetInstance().installAppSilentAndRebootSystem("/sdcard/test.apk", "10");
+```
+
+ ## 安装APP并启动安装的APP
+
+ 函数：public void installAppAndStartUp(String filePath,String pkgName)<br>
+ 备注：需系统固件支持。 验证方法见文末附注。<br>
+ 描述：安装 APK，并且在安装完成后启动所安装的 APP<br>
+ 参数说明：filePath：APK所在路径；pkgName:要启动的APP包名。<br>
+ 示例：
+```java
+ //安装/sdcard/目录下的test.apk，并且在安装完成后启动包名为"com.dc.test"的APK
+ ZtlManager.GetInstance().installAppAndStartUp("/sdcard/test.apk", "com.dc.test");
+```
+
+ ## 守护进程，保持置顶状态
+
+ 函数：public void keepActivity(String pkgName)<br>
+ 备注：需要验证系统是否支持；验证方法：adb shell pm path com.ztl.appservice<br>
+ 描述：在程序被切换到后台或关闭时，自动返回或启动该 app。保持该 app 在前端。用于售 货机 ATM 广告机 等必须保活的应用。当需要打开系统设置界面或运行其他 app 暂时进行其 他设置时，请先调用取消接口。否则会一直保持 app 置顶导致无法操作。<br>
+ 参数说明：pkgName：需要保持置顶的APP<br>
+ 示例：
+```java
+ //保持包名为"com.dc.test"的 APP 置定状态
+ ZtlManager.GetInstance().keepActivity("com.dc.test");
+```
+
+ ## 取消守护进程
+
+ 函数：public void unKeepActivity()<br>
+ 备注：需要验证系统是否支持；验证方法：adb shell pm path com.ztl.appservice<br>
+ 描述：取消守护进程，取消置定状态。<br>
+ 示例：
+```java
+ //取消守护进程
+ ZtlManager.GetInstance().unKeepActivity();
+```
+
+ ## 保活某个服务
+
+ 函数：public void keepService(String packageName, String service)<br>
+ 备注：需要验证系统是否支持；验证方法：adb shell pm path com.ztl.appservice<br>
+ 描述：保活某个服务，不被系统回收。<br>
+ 参数说明：packageName：保活服务的APP包名；service：需要保活的服务。<br>
+ 示例：
+```java
+ //保活服务"com.dc.test.testService"不被系统回收
+ ZtlManager.GetInstance().keepService("com.dc.test", "com.dc.test.testService");
+```
+
+ ## 取消保活某个服务
+
+ 函数：public void unKeepService()<br>
+ 备注：需要验证系统是否支持；验证方法：adb shell pm path com.ztl.appservice<br>
+ 描述：取消保活某个服务，此操作并不会杀死这个服务。<br>
+ 示例：
+```java
+ //取消保活服务
+ ZtlManager.GetInstance().unKeepService();
+```
+
 # 时间
+
+ ## 获取系统日期
+
+ 函数：public String getSystemDate()<br>
+ 描述：获取 Android 设备系统日期<br>
+ 参数说明：返回值：获取Android系统日期，格式为 yyyy/MM/dd。<br>
+ 示例：
+```java
+ //systemDate 为获取到的 Android 系统日期
+ String systemDate = ZtlManager.GetInstance().getSystemDate();
+```
+
+ ## 获取系统时间
+
+ 函数：public String getSystemTime()<br>
+ 描述：获取 Android 设备系统时间<br>
+ 参数说明：返回值：获取Android系统时间，格式为 HH:mm:ss。<br>
+ 示例：
+```java
+ //systemTime 为获取到的 Android 系统时间
+ String systemTime = ZtlManager.GetInstance().getSystemTime();
+```
+
+ ## 立刻同步网络时间
+
+ 函数：public void syncNetworkTime()<br>
+ 描述：获取 Android 设备系统日期<br>
+ 备注：需系统固件支持。 验证方法见文末附注。<br>
+ 用途：一般来说，系统联网的情况下，时间都会同步。但如果应用程序对时间精度有更高要 求，可以通过此接口强行同步时间。<br>
+ 示例：
+```java
+ //设置Android系统立刻同步时间
+ ZtlManager.GetInstance.syncNetworkTime();
+```
+
+ ## 设置同步时间的间隔
+
+ 函数：public void syncNetworkTimePeroid(int peroidInMinute)<br>
+ 描述：设置同步网络时间间隔。<br>
+ 备注：需系统固件支持。 验证方法见文末附注。<br>
+ 参数说明：peroidInMinute：同步时间周期，分钟制。<br>
+ 示例：
+```java
+ //间隔 10 分钟同步一次网络时间
+ ZtlManager.GetInstance().syncNetworkTimePeroid(10);
+```
+
+ ## 设置系统日期与时间
+
+ 函数：public void setSystemTime(Calendar cal)<br>
+ 描述：设置 Android 设备系统日期与时间。<br>
+ 备注：需系统固件支持。 验证方法见文末附注。<br>
+ 参数说明：cal：传入需要设置的时间即可。<br>
+ 示例：
+```java
+ //设置 Android 设备系统日期时间为 2020 年 10 月 10 日 10 时 10 分
+ Calendar cal = Calendar.getInstance();
+ cal.set(2020,10,10,10,10);
+ ZtlManager.GetInstance().setSystemTime(cal);
+```
+
+ ## 判断系统的时区是否为自动获取
+
+ 函数：public boolean isAutoTimezone()<br>
+ 描述：判断 Android 系统的时区是否为自动获取<br>
+ 参数说明：返回值：true：自动获取；false：手动设置。<br>
+ 示例：
+```java
+ //isAutoTimezone 为获取到的 Android 系统时区状态
+ boolean isAutoTimezone = ZtlManager.GetInstance().isAutoTimezone();
+```
+
+ ## 设置系统时区开关
+
+ 函数：public void setAutoTimezone(boolean bAuto)<br>
+ 描述：设置 Android 系统的自动选择时区开关<br>
+ 参数说明：bAuto：true：自动获取；false：手动设置。<br>
+ 备注：需要程序成为系统程序或申请相关权限：
+ android:sharedUserId="android.uid.system" <!--成为系统程序-->
+ <permission android:name="android.permission.WRITE_SETTINGS"/>
+ <permission android:name="android.permission.WRITE_SECURE_SETTINGS"/>
+ <permission android:name="android.permission.SET_TIME_ZONE"/>
+ 示例：
+```java
+ //设置 Android 设备系统时区为自动获取
+ ZtlManager.GetInstance().setAutoTimezone(true);
+```
+
+ ## 判断系统的时间是否自动获取
+
+ 函数：public boolean isAutoDateTime()<br>
+ 描述：判断 Android 系统的时间是否为自动获取<br>
+ 参数说明：返回值：true：自动获取；false：手动设置。<br>
+ 示例：
+```java
+ //autoDateTime 为判断系统的时间是否自动获取
+ boolean autoDateTime = ZtlManager.GetInstance().isAutoDateTime();
+```
+
+ ## 设置系统的自动确定日期与时间开关
+
+ 函数：public void setAutoDateTime(boolean bAuto)<br>
+ 描述：设置Android系统的自动确定日期与时间的开关<br>
+ 参数说明：bAuto：true：自动获取；false：手动设置。<br>
+ 备注：需要程序成为系统程序或申请相关权限：
+ android:sharedUserId="android.uid.system" <!--成为系统程序-->
+ <permission android:name="android.permission.WRITE_SETTINGS"/>
+ <permission android:name="android.permission.WRITE_SECURE_SETTINGS"/>
+ <permission android:name="android.permission.SET_TIME_ZONE"/>
+ 示例：
+```java
+ //设置 Android 设备系统日期与时间为自动获取
+ ZtlManager.GetInstance().setAutoDateTime(true);
+```
+
+ ## 定时关机
+
+ 函数：public void setSchedulePowerOff(int hour, int minute, boolean enableSchedulPowerOff)<br>
+ 描述：设置 Android 系统定时关机，有效期为每天<br>
+ 参数说明：hour：时(0 <= hour < 24)；minute：分(0 <= minute < 60);enableSchedulPowerOn:使能/关闭定时关机<br>
+ 备注：使能或者关闭定时开关机功能，直接设置第三个参数为true(使能)/false(关闭)
+ 示例：
+```java
+ //设置 Android 设备 12：10 每天定时关机
+ ZtlManager.GetInstance().setSchedulePowerOff(12,10,true);
+```
+
+ ## 定时开机
+
+ 函数：public void setSchedulePowerOn(int hour, int minute, boolean enableSchedulPowerOn)<br>
+ 描述：设置 Android 系统定时开机，有效期为每天<br>
+ 参数说明：hour：时(0 <= hour < 24)；minute：分(0 <= minute < 60);enableSchedulPowerOn:使能/关闭定时开机<br>
+ 备注：使能或者关闭定时开关机功能，直接设置第三个参数为true(使能)/false(关闭)
+ 示例：
+```java
+ //设置 Android 设备 12：11 每天定时开机
+ ZtlManager.GetInstance().setSchedulePowerOn(12,11,true);
+```
+
+ ## 设置系统指定某天定时关机
+
+ 函数：public void setPowerOffAlarm(int year, int month, int day, int hour, int minute, boolean enableSchedulPowerOff)<br>
+ 描述：设置 Android 系统定时关机，有效期为一次性<br>
+ 参数说明：year：年；month：月；day：日；hour：时(0 <= hour < 24)；minute：分(0 <= minute < 60);enableSchedulPowerOff:使能/关闭定时关机<br>
+ 示例：
+```java
+ //设置 Android 设备 2020 年 7 月 12 日 12：12 定时关机
+ ZtlManager.GetInstance().setPowerOffAlarm(2020,7,12,12,12,true);
+```
+
+ ## 设置系统指定某天定时开机
+
+ 函数：public void setPowerOnAlarm(int year, int month, int day, int hour, int minute, boolean enableSchedulPowerOn)<br>
+ 描述：设置 Android 系统定时开机，有效期为一次性<br>
+ 参数说明：year：年；month：月；day：日；hour：时(0 <= hour < 24)；minute：分(0 <= minute < 60);enableSchedulPowerOn:使能/关闭定时开机<br>
+ 示例：
+```java
+ //设置 Android 设备 2020 年 7 月 12 日 12：13 定时开机
+ ZtlManager.GetInstance().setPowerOnAlarm(2020, 7, 12, 12, 13, true);
+```
+
 # 显示
+
+ ## 获取屏幕分辨率
+
+ 函数：public String getDisplayMode()<br>
+ 描述：获取 Android 系统的屏幕分辨率<br>
+ 参数说明：返回值：获取Android设备的屏幕分辨率<br>
+ 示例：
+```java
+ //displayMode 为 Android 系统的屏幕分辨率
+ String displayMode = ZtlManager.GetInstance().getDisplayMode();
+```
+
+ ## 获取屏幕分辨率Y轴像素
+
+ 函数：public int getDisplayHeight()<br>
+ 描述：获取 Android 设备显示分辨率 Y 轴像素<br>
+ 参数说明：返回值：获取Android设备的分辨率Y轴像素<br>
+ 示例：
+```java
+ //screenHeight 为 Android 设备的显示分辨率 Y 轴像素
+ int screenHeight = ZtlManager.GetInstance().getDisplayHeight();
+```
+
+ ## 获取屏幕分辨率X轴像素
+
+ 函数：public int getDisplayWidth()<br>
+ 描述：获取 Android 设备显示分辨率 X 轴像素<br>
+ 参数说明：返回值：获取Android设备的分辨率X轴像素<br>
+ 示例：
+```java
+ //screenWidth 为 Android 设备的显示分辨率 X 轴像素
+ int screenWidth = ZtlManager.GetInstance().getDisplayWidth();
+```
+
+ ## 获取屏幕显示密度
+
+ 函数：public int getDisplayDensity()<br>
+ 描述：获取 Android 设备屏幕显示密度(dpi)<br>
+ 参数说明：返回值：获取Android设备显示密度<br>
+ 示例：
+```java
+ //screenDpi 为 Android 设备的屏幕显示密度
+ int screenDpi = ZtlManager.GetInstance().getDisplayDensity();
+```
+
+ ## 设置屏幕显示密度
+
+ 函数：public void setDisplayDensity(int dips)<br>
+ 描述：设置 Android 设备屏幕显示密度(dpi)<br>
+ 备注：此接口会导致系统重启，重启生效。<br>
+ 参数说明：dpis：支持120；160；240；320；或其他自定义值<br>
+ 示例：
+```java
+ //设置 Android 设备屏幕显示密度为 120
+ ZtlManager.GetInstance().setDisplayDensity(120);
+```
+
+ ## 是否设置背光反向
+
+ 函数：public void reverseBrighness(boolean true_or_false)<br>
+ 描述：设置背光是否反向<br>
+ 备注：如果出现背光反向问题(即为调整亮度，调整越亮实际变暗，或者调整亮度越暗实际 变亮)，可使用该接口来调整背光问题。<br>
+ 参数说明：true_or_false：true:调整背光为反向；false：不调整。<br>
+ 示例：
+```java
+ //设置 Android 设备背光反向
+ ZtlManager.GetInstance().reverseBrighness(true);
+```
+
+ ## 获取背光是否已反向
+
+ 函数：public boolean isReverseBrighness()<br>
+ 描述：获取 Android 设备背光是否已方向<br>
+ 参数说明：返回值：true:已反向；false：未反向。<br>
+ 示例：
+```java
+ //isReverse 为获取到的背光方向信息
+ boolean isReverse = ZtlManager.GetInstance().isReverseBrighness();
+```
+
+ ## 获取当前亮度
+
+ 函数：public int getSystemBrightness()<br>
+ 描述：获取 Android 设备系统当前亮度<br>
+ 参数说明：返回值：Android系统亮度。<br>
+ 示例：
+```java
+ //systemBri 为 Android 系统当前亮度
+ int systemBri = ZtlManager.GetInstance().getSystemBrightness();
+```
+
+ ## 获取最大亮度值
+
+ 函数：public int getSystemMaxBrightness()<br>
+ 描述：获取 Android 设备系统最大亮度值<br>
+ 参数说明：返回值：Android系统最大亮度值。<br>
+ 示例：
+```java
+ //maxBrightness 为 Android 系统最大亮度
+ int maxBrightness = ZtlManager.GetInstance().getSystemMaxBrightness();
+```
+
+ ## 增大亮度值
+
+ 函数：public void increaseBrightness()<br>
+ 描述：设置系统亮度+1<br>
+ 备注：需系统固件支持。 验证方法见文末附注。<br>
+ 示例：
+```java
+ //设置 Android 系统亮度+1
+ ZtlManager.GetInstance().increaseBrightness();
+```
+
+ ## 降低亮度值
+
+ 函数：public void decreaseBrightness()<br>
+ 描述：设置系统亮度-1<br>
+ 备注：需系统固件支持。 验证方法见文末附注。<br>
+ 示例：
+```java
+ //设置 Android 系统亮度-1
+ ZtlManager.GetInstance().decreaseBrightness();
+```
+
+ ## 设置系统亮度
+
+ 函数：public void setBrightness(int brightness)<br>
+ 描述：设置系统亮度<br>
+ 备注：HDMI 和 VGA 暂不支持调整，需系统固件支持。 验证方法见文末附注。<br>
+ 参数说明：brightness：亮度值：0-255。
+ 示例：
+```java
+ //设置 Android 系统亮度为 200
+ ZtlManager.GetInstance().setBrightness(200);
+```
+
+ ## 设置屏幕方向
+
+ 函数：public void setDisplayOrientation(int rotation)<br>
+ 描述：设置 Android 系统显示方向<br>
+ 备注：一般用于固件默认方向和实际屏幕不一致时使用。当 app 需要适应屏幕方向时，推荐 app 做处理而不是旋转整个系统。<br>
+ 参数说明：rotation：0：0度；90：90度(默认角度旋转90度)；180：180度(默认角度旋转180度)；270：270度(默认角度旋转270度)。
+ 示例：
+```java
+ //设置 Android 系统屏幕方向旋转 90 度
+ ZtlManager.GetInstance().setDisplayOrientation(90);
+```
+
+ ## 获取屏幕方向
+
+ 函数：public int getDisplayOrientation()<br>
+ 描述：获取 Android 系统屏幕显示方向<br>
+ 参数说明：返回值：0：当前屏幕方向为0度；90：当前屏幕方向为90度；180：当前屏幕方向为180度；270：当前屏幕方向为270度。
+ 示例：
+```java
+ //rotation 为获取到的 Android 系统屏幕显示方向
+ int rotation = ZtlManager.GetInstance().getDisplayOrientation();
+```
+
+ ## 设置触摸方向
+
+ 函数：public void setTouchOrientation(int orientation, boolean rebootnow)<br>
+ 描述：设置 Android 系统触摸方向(重启生效)<br>
+ 备注：仅限于触摸屏上下左右同时互反的时候设置起作用。如设置完仍不起作用，请联系厂 家技术支持。<br>
+ 参数说明：orientation：0：触摸方向顺时针旋转0度；90：触摸方向顺时针旋转90度；180：触摸方向顺时针旋转180度；270：触摸方向顺时针旋转270度。rebootnow：true：执行重启；false：不执行重启。<br>
+ 示例：
+```java
+ //设置 Android 系统触摸方向方向顺时针 90 度并且重启
+ ZtlManager.GetInstance().setTouchOrientation(90,true);
+```
+
+ ## 获取触摸方向
+
+ 函数：public int getTouchOrientation()<br>
+ 描述：获取 Android 设备触摸方向<br>
+ 参数说明：返回值：0：当前触摸方向为0度；90：当前触摸方向为90度；180：当前触摸方向为180度；270当前触摸方向为270度；
+ 示例：
+```java
+ //TpOrientation 为获取到的 Android 系统触摸方向
+ int TpOrientation = ZtlManager.GetInstance().getTouchOrientation();
+```
+
+ ## 获取支持的分辨率列表
+
+ 函数：public String[] getScreenModes()<br>
+ 描述：获取 Android 支持的分辨率列表<br>
+ 注意：3288-5.1 与 3288-7.1 此接口返回 null，暂不支持获取分辨率列表，如果其他版型获取到的分辨率列表为空，请检查 HDMI 连接是否正常。<br>
+ 参数说明：返回值：获取屏幕支持的分辨率列表。<br>
+ 示例：
+```java
+ //modes[]为 Android 系统屏幕支持的分辨率
+ String modes[] = ZtlManager.GetInstance().getScreenModes();
+```
+
+ ## 设置分辨率
+
+ 函数：public void setScreenMode(String mode)<br>
+ 描述：设置 Android 系统输出分辨率，系统将进入重启。(重启生效)<br>
+ 说明：此接口适用于 lvds，替换屏参的一种方式。
+ 参数说明：mode：需要设置的分辨率，具体参考系统支持的分辨率。<br>
+ 示例：
+```java
+ //设置系统输出分辨率为 1920x1080 模式
+ ZtlManager.GetInstance().setScreenMode("1920x1080@60p");
+```
+
 # 网络
+
+ ## 获取MAC地址
+
+ 函数：public String getMacAddress()<br>
+ 描述：获取 Android 系统 MAC 地址。这里获取的是 eth0 节点的 mac<br>
+ 参数说明：返回值：Android设备MAC地址。<br>
+ 示例：
+```java
+ //MacAddress 为获取到的 Android 系统 Mac 地址
+ String MacAddress = ZtlManager.GetInstance().getMacAddress();
+```
+
+ ## 获取IPv4地址
+
+ 函数：public String getLocalIpAddress()<br>
+ 描述：获取 Android 系统 IPv4 地址<br>
+ 备注：需要申请权限：<permission android:name="android.permission.ACCESS_NETWORK_STATE"/><br>
+ 参数说明：返回值：Android设备APv4地址。<br>
+ 示例：
+```java
+ //IPv4Address 为获取到的 Android 系统 IPv4 地址
+ String IPv4Address = ZtlManager.GetInstance().getLocalIpAddress();
+```
+
+ ## 获取当前连接的网络类型
+
+ 函数：public int getNetWorkType()<br>
+ 描述：获取 Android 系统当前连接的网络类型<br>
+ 备注：一般用于检测 wifi 和以太网同时连接时判断连接的是哪个网络。<br>
+ 需要申请权限：<permission android:name="android.permission.ACCESS_NETWORK_STATE"/><br>
+ 参数说明：返回值：Android设备APv4地址。<br>
+ 示例：
+```java
+ //NetWorkType 为返回的当前联网类型
+ int NetWorkType = ZtlManager.GetInstance().getNetWorkType();
+```
+
+ ## 指定wifi掉线重连
+
+ 函数：public void keepWifiConnect(String SSID, String password)<br>
+ 描述：连接指定 wifi 断线重连。由于 wifi 信号强度差或所连的 wifi 网络不可达等原因， 系统有时不会重连到指定网络。启用这个功能后，系统会保持连接到指定 wifi。请确保所 用的 wifi 在信号范围内，且能正常连接。如果启用该功能后，锁定的 wifi 不在信号范围内， 可以正常连接其他 wifi。<br>
+ 备注：需系统固件支持。 验证方法见文末附注。<br>
+ 参数说明：SSID：WiFi名称；password：WiFi密码。<br>
+ 示例：
+```java
+ //连接到指定的 wifi，并且保持断线重连状态
+ ZtlManager.GetInstance().keepWifiConnect("ZTLDZ","12345678");
+```
+
+ ## 指定 wifi 停止掉线重连
+
+ 函数：public void stopKeepWifiConnect()<br>
+ 描述：将 keepWifiConnect 配置的 wifi 不自动重连。此功能不会导致当前的 wifi 断开或关闭。<br>
+ 备注：需系统固件支持。 验证方法见文末附注。<br>
+ 示例：
+```java
+ //停止自动连接到指定 wifi
+ ZtlManager.GetInstance().stopKeepWifiConnect();
+```
+
+ ## 禁用或启用网络 ADB
+
+ 函数：public void setNetAdb(boolea bEnable)<br>
+ 描述：启用：在没有 OTG 线的情况下，可启用网络 adb 连接网线进行调试。禁用：可保护主板信息不外泄。<br>
+ 参数说明：bEnable：true：启用网络adb调试；false：不启用网络adb调试。<br>
+ 示例：
+```java
+ //设置 Android 设备启用网络 adb
+ ZtlManager.GetInstance().setNetAdb(true);
+```
+
+ ## 打开热点
+
+ 函数：public void openAp(String ssid, String psw)<br>
+ 描述：设置 Android 设备打开热点。<br>
+ 备注：需系统固件支持。 验证方法见文末附注。<br>
+ 说明：API 设置的热点名称并不会自动加任何东西。只有固件修改才会，适用于批量生产。<br>
+ 可通过固件修改工具修改 build.prop 来设置开机启动热点功能，用法如下： persist.ztl.openap=ZTL/123456789 就会生成 ZTL-MAC(后三位)的热点，密码 123456789<br>
+ 参数说明：ssid：热点名称；psw：热点密码。<br>
+ 示例：
+```java
+ //设置 Android 设备打开热点:接入点名称为"Ztl-test",密码为"123456789"
+ ZtlManager.GetInstance().openAp("Ztl-test","123456789");
+```
+
+ ## 关闭热点
+
+ 函数：public void closeAp()<br>
+ 描述：关闭已打开的 Android 设备热点。<br>
+ 备注：需系统固件支持。 验证方法见文末附注。<br>
+ 示例：
+```java
+ //关闭已打开的 Android 设备热点
+ ZtlManager.GetInstance().closeAp();
+```
+
+ ## 获取指定网络的IPv4地址
+
+ 函数：public String getIPv4(String nettype)<br>
+ 描述：获取 Android 设备指定网络的 IPv4 地址。<br>
+ 参数说明：nettype：ech0：以太网；wlan0：wifi；pppo：电话卡。返回值：获取到的IPv4地址<br>
+ 示例：
+```java
+ //getIPv4address 为获取到的wifi IPv4地址
+ String getIPv4address = ZtlManager.GetInstance().getIPv4("wlan0");
+```
+
+ ## 设置以太网配置信息
+
+ 函数：public void setEthIP(boolean bStatic, String ip, String mask, String gate， String dns, String dns2)<br>
+ 描述：设置 Android 设备以太网模式与配置信息，如以太网 ip 地址等。<br>
+ 备注：需系统固件支持。 验证方法见文末附注。
+ 说明：如果需要设置动态获取，第一个参数传入false，其他参数传入null即可。
+ 参数说明：bStatic：true：静态地址；false：动态获取。ip：需要设置的IP地址。mask：需要设置的子网掩码。gate：需要设置的网关。dns：需要设置的dns1。dns2：需要设置的dns2。<br>
+ 示例：
+```java
+ //设 置 以 太 网 为 静 态 设 置 ， ip 地 址 为 192.168.101.111 ， 子 网 掩 码 地 址 为 ： 255.255.255.0，网关地址为：192.168.101.5，dns 地址为：192.168.101.1，dns2 地址为： 192.168.101.2
+ ZtlManager.GetInstance().setEthIP(false, "192.168.101.112", "255.255.255.0", "192.168.101.5", "192.168.101.1", "192.168.101.2");
+```
+
+ ## 设置 WIFI 配置信息
+
+ 函数：public void setWifiIP(String ssid, String psw, boolean bStatic, String ip, String mask, String gate, String dns, String dns2)<br>
+ 描述：设置 Android 设备 wifi 配置信息，如：ip 地址等。<br>
+ 备注：需系统固件支持。 验证方法见文末附注。
+ 说明：如果未连接 wifi，第一个第二个参数传入 wifi 名称和密码会自动连接该 wifi。
+ 参数说明：ssid：wifi名称。psw：wifi密码。bStatic：true：静态地址；false：动态获取。ip：需要设置的IP地址。mask：需要设置的子网掩码。gate：需要设置的网关。dns：需要设置的dns1。dns2：需要设置的dns2。<br>
+ 示例：
+```java
+ //设置连接 wifi 模式为静态设置，ip 地址为 192.168.101.111，子网掩码地址为： 255.255.255.0，网关地址为：192.168.101.5，dns 地址为：192.168.101.1，dns2 地址为： 192.168.101.2
+ ZtlManager.GetInstance().setWifiIP("ztldz","12345678", true, "192.168.101.111", "255.255.255.0", "192.168.101.5", "192.168.101.1", "192.168.101.2");
+```
+
+ ## 启用/禁用4G模块断线自动重连
+
+ 函数：public void enable4GReset(boolean bEnable)<br>
+ 描述：启用或禁用 4G 模块断线自动重连。<br>
+ 备注：需系统固件支持。 验证方法见文末附注。一般用于没有 4G 模块掉线自动重连的固件。批量生产请在 build.prop 中添加：persist.ztl.4greset=0/1
+ 参数说明：bEnable：true：使能4G模块掉线重连；false：不使能4G模块掉线重连。<br>
+ 示例：
+```java
+ //设置 Android 使能 4G 模块断线自动重连
+ ZtlManager.GetInstance().enable4GReset(true)
+```
+
+ ## 启用/禁用4G模块断线自动重连
+
+ 函数：public void enable4GReset(boolean bEnable)<br>
+ 描述：启用或禁用 4G 模块断线自动重连。<br>
+ 备注：需系统固件支持。 验证方法见文末附注。一般用于没有 4G 模块掉线自动重连的固件。批量生产请在 build.prop 中添加：persist.ztl.4greset=0/1
+ 参数说明：bEnable：true：使能4G模块掉线重连；false：不使能4G模块掉线重连。<br>
+ 示例：
+```java
+ //设置 Android 使能 4G 模块断线自动重连
+ ZtlManager.GetInstance().enable4GReset(true);
+```
+
+ ## 获取4G模块IMEI信息
+
+ 函数：public String getImei()<br>
+ 描述：获取 Android 系统 4G 模块的国际移动用户识别码(IMEI)<br>
+ 备注：需要 app 申请权限：android.permission.READ_PHONE_STATE<br>
+ 参数说明：返回值：4G模块IMEI信息<br>
+ 示例：
+```java
+ //getImei 为获取到的 Android 系统安装 4G 模块的 IMEI 信息
+ String getImei = ZtlManager.GetInstance().getImei();
+```
+
+ ## 获取SIM卡TEL信息
+
+ 函数：public String getSimTel()<br>
+ 描述：获取 Android 系统 SIM 卡的号码信息<br>
+ 备注：需要 app 申请权限：android.permission.READ_PHONE_STATE<br>
+ 参数说明：返回值：SIM 卡的号码信息<br>
+ 示例：
+```java
+ //simtel 为获取到的 Android 系统 SIM 卡的号码信息
+ String simtel = ZtlManager.GetInstance().getSimTel();
+```
+
+ ## 获取SIM卡ICCID信息
+
+ 函数：public String getSimIccid()<br>
+ 描述：获取 Android 系统 SIM 卡的 Iccid 信息<br>
+ 备注：需要 app 申请权限：android.permission.READ_PHONE_STATE<br>
+ 参数说明：返回值：SIM 卡的 ICCID 信息<br>
+ 示例：
+```java
+ //simIccid 为获取到的 Android 系统 SIM 卡的 Iccid 信息
+ String simIccid = ZtlManager.GetInstance().getSimIccid();
+```
+
+ ## 获取SIM卡IMSI信息
+
+ 函数：public String getSimImsi()<br>
+ 描述：获取 Android 系统 SIM 卡的国际移动用户识别码(IMSI)<br>
+ 备注：需要 app 申请权限：android.permission.READ_PHONE_STATE<br>
+ 参数说明：返回值：SIM 卡的 IMSI 信息<br>
+ 示例：
+```java
+ //simIMSI 为获取到的 Android 系统 SIM 卡的号码信息
+ String simIMSI = ZtlManager.GetInstance().getSimImsi();
+```
+
+ ## 获取 SIM 卡运营商信息
+
+ 函数：public String getSimOperator()<br>
+ 描述：获取 Android 系统 SIM 卡的运营商信息<br>
+ 备注：需要 app 申请权限：android.permission.READ_PHONE_STATE<br>
+ 参数说明：返回值：SIM 卡的运营商信息<br>
+ 示例：
+```java
+ //simOperator 为获取到的 Android 系统 SIM 卡的运营商信息
+ String simOperator = ZtlManager.GetInstance().getSimOperator();
+```
+
 # 文件
+
+ ## 获取文件后缀名
+
+ 函数：public String getFileType(String filePath)<br>
+ 描述：获取指定文件的后缀名<br>
+ 参数说明：filePath：文件路径；返回值：文件后缀名<br>
+ 示例：
+```java
+ //fileType 为获取到的文件后缀名
+ String fileType = ZtlManager.GetInstance().getFileType("/sdcard/test.apk");
+```
+
+ ## 判断文件是否存在
+
+ 函数：public boolean isExist(String path)<br>
+ 描述：获取指定路径文件的后缀名<br>
+ 参数说明：Path：文件路径；返回值：true：文件存在；false：文件不存在<br>
+ 示例：
+```java
+ //isExist 为判断文件是否存在结果
+ boolean isExist = ZtlManager.GetInstance().isExist("/sdcard/test.apk");
+```
+
+ ## 计算GPIO值
+
+ 函数：public int gpioStringToInt(String port)<br>
+ 描述：计算指定 GPIO 值<br>
+ 参数说明：port：GPIO口；返回值：GPIO值<br>
+ 示例：
+```java
+ int gpiovalue = ZtlManager.GetInstance.gpioStringToInt("GPIO7_A5"); //gpiovalue 为计算 GPIO7_A5 的值
+```
+
+ ## 设置GPIO输出值
+
+ 函数：public void setGpioValue(String port, int value)<br>
+ 描述：将对应的 GPIO 设置为输出模式，并设置输出电平<br>
+ 备注：这只是个简易接口，为 了更方便控制 GPIO 对象和提高执行效率，推荐使用 Gpio 类。
+ 参数说明：port：GPIO口，具体IO口号参考IO口对应列表；value：1：输出高电平；0：输出低电平<br>
+ 示例：
+```java
+ //设置 GPIO7_A5 为输出高电平
+ ZtlManager.GetInstance().setGpioValue("GPIO7_A5 ",1);
+```
+
+ ## 获取GPIO值
+
+ 函数：public int getGpioValue(String port, String direction)<br>
+ 描述：获取指定 GPIO 的值。<br>
+ 参数说明：port：GPIO口，具体IO口号参考IO口对应列表；direction：in：输入；out：输出。返回值：GPIO的输出值<br>
+ 示例：
+```java
+ //value 为获取到的 GPIO 输出值
+ int value = ZtlManager.GetInstance().getGpioValue("GPIO7_A5", "out");
+```
+
+ ## 设置GPIO方向
+
+ 函数：public void setGpioDirection(String port, String direction)<br>
+ 描述：设置 GPIO 的方向。<br>
+ 参数说明：port：GPIO口，具体IO口号参考IO口对应列表；direction：in：输入；out：输出。<br>
+ 示例：
+```java
+ //设置 GPIO7_A5 为输入状态
+ ZtlManager.GetInstance().setGpioDirection("GPIO7_A5", "in");
+```
+
+ ## 获取GPIO方向
+
+ 函数：public String getGpioDirection(String port)<br>
+ 描述：获取 GPIO 的方向值。<br>
+ 参数说明：port：GPIO口，具体IO口号参考IO口对应列表；返回值：in：输入；out：输出。<br>
+ 示例：
+```java
+ String direction = ZtlManager.GetInstance().getGpioDirection("GPIO7_A5");//direction 为 GPIO7_A5 的方向值
+```
+
 # 媒体
+
+ ## 获取系统最大音量
+
+ 函数：public int getSystemMaxVolume()<br>
+ 描述：获取 Android 系统最大媒体音量值。<br>
+ 参数说明：返回值：Android系统最大媒体音量<br>
+ 示例：
+```java
+ int maxVolume = ZtlManager.GetInstance().getSystemMaxVolume();//maxVolume 为获取到的 Android 系统最大媒体音量值
+```
+
+ ## 获取系统当前音量
+
+ 函数：public int getSystemCurrenVolume()<br>
+ 描述：获取 Android 系统当前媒体音量值<br>
+ 参数说明：返回值：Android系统当前媒体音量<br>
+ 示例：
+```java
+ int currenVolume = ZtlManager.GetInstance().getSystemCurrenVolume();//currenVolume 为获取到的 Android 系统当前媒体音量值
+```
+
+ ## 增大音量
+
+ 函数：public int setRaiseSystemVolume()<br>
+ 描述：设置 Android 系统媒体音量值+1<br>
+ 参数说明：返回值：0：设置成功；-1：设置失败。<br>
+ 示例：
+```java
+ ZtlManager.GetInstance().setRaiseSystemVolume();//设置 Android 系统媒体音量值+1
+```
+
+ ## 降低音量
+
+ 函数：public int setLowerSystemVolume()<br>
+ 描述：设置 Android 系统媒体音量值-1<br>
+ 参数说明：返回值：0：设置成功；-1：设置失败。<br>
+ 示例：
+```java
+ ZtlManager.GetInstance().setLowerSystemVolume();//设置 Android 系统媒体音量-1
+```
+
+ ## 设置音量值
+
+ 函数：public int setSystemVolumeIndex(int index)<br>
+ 描述：设置 Android 系统媒体音量值<br>
+ 参数说明：index：设置Android系统媒体音量值。返回值：0：设置成功；-1：设置失败。<br>
+ 示例：
+```java
+ ZtlManager.GetInstance().setSystemVolumeIndex(10);//设置 Android 系统媒体音量值为 10
+```
+
+ ## 设置相机方向
+
+ 函数：public void setCameraOrientation(int orientation)<br>
+ 描述：仅对 Android 系统相机 app 有效。<br>
+ 参数说明：orientation：0：0度；1：相机方向顺时针旋转90度；2：相机方向顺时针旋转180度；3：相机方向顺时针旋转270度。<br>
+ 示例：
+```java
+ ZtlManager.GetInstance().setCameraOrientation(1);//设置 Android 系统相机方向顺时针旋转 90 度
+```
+
+ ## 获取相机方向
+
+ 函数：public int getCameraOrientation()<br>
+ 描述：获取系统相机方向<br>
+ 参数说明：返回值：Android系统相机方向。<br>
+ 示例：
+```java
+ int orientation = ZtlManager.GetInstance().getCameraOrientation();//orientation 为 Android 系统相机方向
+```
+
+ ## 判断相机是否镜像
+
+ 函数：public boolean isCameraMirror()<br>
+ 描述：判断 Android 系统相机是否镜像<br>
+ 参数说明：返回值：true：镜像；false：非镜像。<br>
+ 示例：
+```java
+ boolean cameraIsMirror = ZtlManager.GetInstance().isCameraMirror();//cameraIsMirror 结果为 Android 系统相机是否镜像
+```
+
+ ## 设置相机是否镜像
+
+ 函数：public void setCameraMirror(boolean bMisrror)<br>
+ 描述：设置相机是否镜像<br>
+ 参数说明：bMisrror：true：镜像；false：非镜像。<br>
+ 示例：
+```java
+ ZtlManager.GetInstance().setCameraMirror(true);//设置 Android 系统相机为镜像
+```
+
 # 其他
+
+ ## 打开性能监控小程序
+
+ 函数：public void openMonitor()<br>
+ 描述：打开性能监控，用于方便检查设备当前状态<br>
+ 备注：需系统固件支持。 验证方法见文末附注。<br>
+ 示例：
+```java
+ ZtlManager.GetInstance().openMonitor();//打开性能监控
+```
+
+ ## 获取CPU可用频率
+
+ 函数：public String[] getCPUFreq()<br>
+ 描述：获取 Android 系统 CPU 可用频率<br>
+ 备注：需系统固件支持。 验证方法见文末附注。<br>
+ 参数说明：返回值：获取Android系统CPU可用频率。
+ 示例：
+```java
+ String[] CPUFreq = ZtlManager.GetInstance().getCPUFreq();// CPUFreq 为CPU可用频率列表
+```
+
+ ## 设置CPU频率
+
+ 函数：public void setCPUFreq(String cpuFreq)<br>
+ 描述：设置 Android 系统 CPU 频率<br>
+ 备注：必须是 getCPUFreq 返回的值其中一个。否则不起作用。设置过低可能会导致系统很卡。<br>
+ 参数说明：cpuFreq：设置Android系统CPU频率。
+ 示例：
+```java
+ ZtlManager.GetInstance().setCPUFreq("1008000");//设置CPU频率为108000。
+```
+
+# 附注
+ ## 需要验证系统是否支持的API验证方法
+ 1：使用adb命令：adb shell pm path com.dc.ztlhelper
+    如果出现：package:/data/app/com.dc.ztlhelper-1/base.apk，则系统支持。如果为空，请联系厂家技术支持。
