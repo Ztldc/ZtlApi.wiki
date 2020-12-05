@@ -245,7 +245,8 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
 然后在 activity 里写： getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);<br>
  示例：
 ```java
- ZtlManager.GetInstance.sleep();//Android 设备进入休眠状态
+ //Android 设备进入休眠状态
+ ZtlManager.GetInstance.sleep();
 ```
 
  ## 唤醒
@@ -255,7 +256,8 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  备注：需系统固件支持。 验证方法见文末附注。
  示例：
 ```java
- ZtlManager.GetInstance.awake();//Android 设备进入休眠状态
+ //Android 设备从休眠进入唤醒状态
+ ZtlManager.GetInstance.awake();
 ```
 
  ## 关机
@@ -266,7 +268,8 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  注意：在 OTG 连接到电脑的情况下，会导致关机变重启
  示例：
 ```java
- ZtlManager.GetInstance().shutdown();//Android 系统进入关机状态
+ //Android 系统进入关机状态
+ ZtlManager.GetInstance().shutdown();
 ```
 
  ## 重启
@@ -278,7 +281,8 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  注意：在 OTG 连接到电脑的情况下，会导致关机变重启
  示例：
 ```java
- ZtlManager.GetInstance().reboot(10);//10 秒后进入重启
+ //10 秒后进入重启
+ ZtlManager.GetInstance().reboot(10);
 ```
 
  ## 截取当前屏幕
@@ -288,7 +292,8 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  参数说明：path：保存截图路径。fileName：文件名，后缀名需要为.png
  示例：
 ```java
- ZtlManager.GetInstance.startScreenShot("/sdcard/","1.png");// 截取当前屏幕保存到/sdcard/1.png
+ //截取当前屏幕保存到/sdcard/1.png
+ ZtlManager.GetInstance.startScreenShot("/sdcard/","1.png");
 ```
 
  ## 设置系统桌面
@@ -303,7 +308,8 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
   * <category android:name="android.intent.category.HOME"/> 
   * <category android:name="android.intent.category.DEFAULT"/> 
  */
- ZtlManager.GetInstance.setLauncher("com.ztl.test","com.ztl.test.MainActivity");// 替换 Android 系统桌面为 test 的 MainActivity
+ //替换Android系统桌面
+ ZtlManager.GetInstance.setLauncher("com.ztl.test","com.ztl.test.MainActivity");
 ```
 
  ## 判断包名对应的 APP 是否存在
@@ -323,7 +329,8 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  备注：需系统固件支持。 验证方法见文末附注。
  示例：
 ```java
- ZtlManager.GetInstance().resetSystem();//Android 设备恢复出厂设置
+ //Android 设备恢复出厂设置
+ ZtlManager.GetInstance().resetSystem();
 ```
 
  ## 打开设置界面
@@ -332,7 +339,8 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  描述：打开系统设置界面<br>
  示例：
 ```java
- ZtlManager.GetInstance().startSettings();//打开系统设置界面
+ //打开系统设置界面
+ ZtlManager.GetInstance().startSettings();
 ```
 
  ## 打开wifi界面
@@ -341,7 +349,8 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  描述：打开系统 Wifi 设置界面<br>
  示例：
 ```java
- ZtlManager.GetInstance().startWifiSettings();//打开 Android 系统 Wifi 设置界面
+ //打开 Android 系统 Wifi 设置界面
+ ZtlManager.GetInstance().startWifiSettings();
 ```
 
  ## 打开/关闭导航栏与状态栏
@@ -351,7 +360,8 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  参数说明：bOpen:传入 true(显示)或 false(隐藏)即可<br>
  示例：
 ```java
- ZtlManager.GetInstance().openSystemBar(true);//设置 Android 设备打开导航栏与状态栏
+ //设置 Android 设备打开导航栏与状态栏
+ ZtlManager.GetInstance().openSystemBar(true);
 ```
 
  ## 获取当前导航栏状态
@@ -371,7 +381,8 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  参数说明：返回值：true：打开USB调试；false：关闭USB调试<br>
  示例：
 ```java
- ZtlManager.GetInstance().openUsbDebug(true);//设置 Android 设备 USB 调试打开
+ //设置 Android 设备 USB 调试打开
+ ZtlManager.GetInstance().openUsbDebug(true);
 ```
 
  ## 获取USB调试状态
@@ -391,7 +402,8 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  参数说明：toPC：true：连接到PC；false：不连接PC<br>
  示例：
 ```java
- ZtlManager.GetInstance().setUSBtoPC(true);// 设置 Android 设备打开 OTG 调试口
+ //设置 Android 设备打开 OTG 调试口
+ ZtlManager.GetInstance().setUSBtoPC(true);
 ```
 
  ## 获取OTG口连接状态
@@ -411,7 +423,8 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  参数说明：sn：设置Android设备序列号<br>
  示例：
 ```java
- ZtlManager.GetInstance().setBuildSerial("ztl-dz-test");//设置 Android 设备序列号为"ztl-dz-test"
+ //设置 Android 设备序列号为"ztl-dz-test"
+ ZtlManager.GetInstance().setBuildSerial("ztl-dz-test");
 ```
 
  ## 获取生成的序列号
@@ -581,8 +594,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  参数说明：返回值：获取Android系统日期，格式为 yyyy/MM/dd。<br>
  示例：
 ```java
- //systemDate 为获取到的 Android 系统日期
- String systemDate = ZtlManager.GetInstance().getSystemDate();
+ String systemDate = ZtlManager.GetInstance().getSystemDate(); //systemDate 为获取到的 Android 系统日期
 ```
 
  ## 获取系统时间
@@ -592,8 +604,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  参数说明：返回值：获取Android系统时间，格式为 HH:mm:ss。<br>
  示例：
 ```java
- //systemTime 为获取到的 Android 系统时间
- String systemTime = ZtlManager.GetInstance().getSystemTime();
+ String systemTime = ZtlManager.GetInstance().getSystemTime(); //systemTime 为获取到的 Android 系统时间
 ```
 
  ## 立刻同步网络时间
@@ -641,8 +652,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  参数说明：返回值：true：自动获取；false：手动设置。<br>
  示例：
 ```java
- //isAutoTimezone 为获取到的 Android 系统时区状态
- boolean isAutoTimezone = ZtlManager.GetInstance().isAutoTimezone();
+ boolean isAutoTimezone = ZtlManager.GetInstance().isAutoTimezone(); //isAutoTimezone 为获取到的 Android 系统时区状态
 ```
 
  ## 设置系统时区开关
@@ -668,8 +678,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  参数说明：返回值：true：自动获取；false：手动设置。<br>
  示例：
 ```java
- //autoDateTime 为判断系统的时间是否自动获取
- boolean autoDateTime = ZtlManager.GetInstance().isAutoDateTime();
+ boolean autoDateTime = ZtlManager.GetInstance().isAutoDateTime(); //autoDateTime 为判断系统的时间是否自动获取
 ```
 
  ## 设置系统的自动确定日期与时间开关
@@ -743,8 +752,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  参数说明：返回值：获取Android设备的屏幕分辨率<br>
  示例：
 ```java
- //displayMode 为 Android 系统的屏幕分辨率
- String displayMode = ZtlManager.GetInstance().getDisplayMode();
+ String displayMode = ZtlManager.GetInstance().getDisplayMode(); //displayMode 为 Android 系统的屏幕分辨率
 ```
 
  ## 获取屏幕分辨率Y轴像素
@@ -754,8 +762,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  参数说明：返回值：获取Android设备的分辨率Y轴像素<br>
  示例：
 ```java
- //screenHeight 为 Android 设备的显示分辨率 Y 轴像素
- int screenHeight = ZtlManager.GetInstance().getDisplayHeight();
+ int screenHeight = ZtlManager.GetInstance().getDisplayHeight(); //screenHeight 为 Android 设备的显示分辨率 Y 轴像素
 ```
 
  ## 获取屏幕分辨率X轴像素
@@ -765,8 +772,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  参数说明：返回值：获取Android设备的分辨率X轴像素<br>
  示例：
 ```java
- //screenWidth 为 Android 设备的显示分辨率 X 轴像素
- int screenWidth = ZtlManager.GetInstance().getDisplayWidth();
+ int screenWidth = ZtlManager.GetInstance().getDisplayWidth(); //screenWidth 为 Android 设备的显示分辨率 X 轴像素
 ```
 
  ## 获取屏幕显示密度
@@ -776,8 +782,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  参数说明：返回值：获取Android设备显示密度<br>
  示例：
 ```java
- //screenDpi 为 Android 设备的屏幕显示密度
- int screenDpi = ZtlManager.GetInstance().getDisplayDensity();
+ int screenDpi = ZtlManager.GetInstance().getDisplayDensity(); //screenDpi 为 Android 设备的屏幕显示密度
 ```
 
  ## 设置屏幕显示密度
@@ -811,8 +816,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  参数说明：返回值：true:已反向；false：未反向。<br>
  示例：
 ```java
- //isReverse 为获取到的背光方向信息
- boolean isReverse = ZtlManager.GetInstance().isReverseBrighness();
+ boolean isReverse = ZtlManager.GetInstance().isReverseBrighness(); //isReverse 为获取到的背光方向信息
 ```
 
  ## 获取当前亮度
@@ -822,8 +826,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  参数说明：返回值：Android系统亮度。<br>
  示例：
 ```java
- //systemBri 为 Android 系统当前亮度
- int systemBri = ZtlManager.GetInstance().getSystemBrightness();
+ int systemBri = ZtlManager.GetInstance().getSystemBrightness(); //systemBri 为 Android 系统当前亮度
 ```
 
  ## 获取最大亮度值
@@ -833,8 +836,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  参数说明：返回值：Android系统最大亮度值。<br>
  示例：
 ```java
- //maxBrightness 为 Android 系统最大亮度
- int maxBrightness = ZtlManager.GetInstance().getSystemMaxBrightness();
+ int maxBrightness = ZtlManager.GetInstance().getSystemMaxBrightness(); //maxBrightness 为 Android 系统最大亮度
 ```
 
  ## 增大亮度值
@@ -890,8 +892,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  参数说明：返回值：0：当前屏幕方向为0度；90：当前屏幕方向为90度；180：当前屏幕方向为180度；270：当前屏幕方向为270度。
  示例：
 ```java
- //rotation 为获取到的 Android 系统屏幕显示方向
- int rotation = ZtlManager.GetInstance().getDisplayOrientation();
+ int rotation = ZtlManager.GetInstance().getDisplayOrientation(); //rotation 为获取到的 Android 系统屏幕显示方向
 ```
 
  ## 设置触摸方向
@@ -913,8 +914,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  参数说明：返回值：0：当前触摸方向为0度；90：当前触摸方向为90度；180：当前触摸方向为180度；270当前触摸方向为270度；
  示例：
 ```java
- //TpOrientation 为获取到的 Android 系统触摸方向
- int TpOrientation = ZtlManager.GetInstance().getTouchOrientation();
+ int TpOrientation = ZtlManager.GetInstance().getTouchOrientation(); //TpOrientation 为获取到的 Android 系统触摸方向
 ```
 
  ## 获取支持的分辨率列表
@@ -925,8 +925,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  参数说明：返回值：获取屏幕支持的分辨率列表。<br>
  示例：
 ```java
- //modes[]为 Android 系统屏幕支持的分辨率
- String modes[] = ZtlManager.GetInstance().getScreenModes();
+ String modes[] = ZtlManager.GetInstance().getScreenModes(); //modes[]为 Android 系统屏幕支持的分辨率
 ```
 
  ## 设置分辨率
@@ -950,8 +949,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  参数说明：返回值：Android设备MAC地址。<br>
  示例：
 ```java
- //MacAddress 为获取到的 Android 系统 Mac 地址
- String MacAddress = ZtlManager.GetInstance().getMacAddress();
+ String MacAddress = ZtlManager.GetInstance().getMacAddress(); //MacAddress 为获取到的 Android 系统 Mac 地址
 ```
 
  ## 获取IPv4地址
@@ -962,8 +960,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  参数说明：返回值：Android设备APv4地址。<br>
  示例：
 ```java
- //IPv4Address 为获取到的 Android 系统 IPv4 地址
- String IPv4Address = ZtlManager.GetInstance().getLocalIpAddress();
+ String IPv4Address = ZtlManager.GetInstance().getLocalIpAddress(); //IPv4Address 为获取到的 Android 系统 IPv4 地址
 ```
 
  ## 获取当前连接的网络类型
@@ -975,8 +972,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  参数说明：返回值：Android设备APv4地址。<br>
  示例：
 ```java
- //NetWorkType 为返回的当前联网类型
- int NetWorkType = ZtlManager.GetInstance().getNetWorkType();
+ int NetWorkType = ZtlManager.GetInstance().getNetWorkType(); //NetWorkType 为返回的当前联网类型
 ```
 
  ## 指定wifi掉线重连
@@ -1045,8 +1041,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  参数说明：nettype：ech0：以太网；wlan0：wifi；pppo：电话卡。返回值：获取到的IPv4地址<br>
  示例：
 ```java
- //getIPv4address 为获取到的wifi IPv4地址
- String getIPv4address = ZtlManager.GetInstance().getIPv4("wlan0");
+ String getIPv4address = ZtlManager.GetInstance().getIPv4("wlan0"); //getIPv4address 为获取到的wifi IPv4地址
 ```
 
  ## 设置以太网配置信息
@@ -1107,8 +1102,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  参数说明：返回值：4G模块IMEI信息<br>
  示例：
 ```java
- //getImei 为获取到的 Android 系统安装 4G 模块的 IMEI 信息
- String getImei = ZtlManager.GetInstance().getImei();
+ String getImei = ZtlManager.GetInstance().getImei(); //getImei 为获取到的 Android 系统安装 4G 模块的 IMEI 信息
 ```
 
  ## 获取SIM卡TEL信息
@@ -1119,8 +1113,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  参数说明：返回值：SIM 卡的号码信息<br>
  示例：
 ```java
- //simtel 为获取到的 Android 系统 SIM 卡的号码信息
- String simtel = ZtlManager.GetInstance().getSimTel();
+ String simtel = ZtlManager.GetInstance().getSimTel(); //simtel 为获取到的 Android 系统 SIM 卡的号码信息
 ```
 
  ## 获取SIM卡ICCID信息
@@ -1131,8 +1124,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  参数说明：返回值：SIM 卡的 ICCID 信息<br>
  示例：
 ```java
- //simIccid 为获取到的 Android 系统 SIM 卡的 Iccid 信息
- String simIccid = ZtlManager.GetInstance().getSimIccid();
+ String simIccid = ZtlManager.GetInstance().getSimIccid(); //simIccid 为获取到的 Android 系统 SIM 卡的 Iccid 信息
 ```
 
  ## 获取SIM卡IMSI信息
@@ -1143,8 +1135,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  参数说明：返回值：SIM 卡的 IMSI 信息<br>
  示例：
 ```java
- //simIMSI 为获取到的 Android 系统 SIM 卡的号码信息
- String simIMSI = ZtlManager.GetInstance().getSimImsi();
+ String simIMSI = ZtlManager.GetInstance().getSimImsi(); //simIMSI 为获取到的 Android 系统 SIM 卡的号码信息
 ```
 
  ## 获取 SIM 卡运营商信息
@@ -1155,8 +1146,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  参数说明：返回值：SIM 卡的运营商信息<br>
  示例：
 ```java
- //simOperator 为获取到的 Android 系统 SIM 卡的运营商信息
- String simOperator = ZtlManager.GetInstance().getSimOperator();
+ String simOperator = ZtlManager.GetInstance().getSimOperator(); //simOperator 为获取到的 Android 系统 SIM 卡的运营商信息
 ```
 
 # 文件
@@ -1168,8 +1158,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  参数说明：filePath：文件路径；返回值：文件后缀名<br>
  示例：
 ```java
- //fileType 为获取到的文件后缀名
- String fileType = ZtlManager.GetInstance().getFileType("/sdcard/test.apk");
+ String fileType = ZtlManager.GetInstance().getFileType("/sdcard/test.apk"); //fileType 为获取到的文件后缀名
 ```
 
  ## 判断文件是否存在
@@ -1179,8 +1168,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  参数说明：Path：文件路径；返回值：true：文件存在；false：文件不存在<br>
  示例：
 ```java
- //isExist 为判断文件是否存在结果
- boolean isExist = ZtlManager.GetInstance().isExist("/sdcard/test.apk");
+ boolean isExist = ZtlManager.GetInstance().isExist("/sdcard/test.apk"); //isExist 为判断文件是否存在结果
 ```
 
  ## 计算GPIO值
@@ -1212,8 +1200,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  参数说明：port：GPIO口，具体IO口号参考IO口对应列表；direction：in：输入；out：输出。返回值：GPIO的输出值<br>
  示例：
 ```java
- //value 为获取到的 GPIO 输出值
- int value = ZtlManager.GetInstance().getGpioValue("GPIO7_A5", "out");
+ int value = ZtlManager.GetInstance().getGpioValue("GPIO7_A5", "out"); //value 为获取到的 GPIO 输出值
 ```
 
  ## 设置GPIO方向
@@ -1266,7 +1253,8 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  参数说明：返回值：0：设置成功；-1：设置失败。<br>
  示例：
 ```java
- ZtlManager.GetInstance().setRaiseSystemVolume();//设置 Android 系统媒体音量值+1
+ //设置 Android 系统媒体音量值+1
+ ZtlManager.GetInstance().setRaiseSystemVolume();
 ```
 
  ## 降低音量
@@ -1276,7 +1264,8 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  参数说明：返回值：0：设置成功；-1：设置失败。<br>
  示例：
 ```java
- ZtlManager.GetInstance().setLowerSystemVolume();//设置 Android 系统媒体音量-1
+ //设置 Android 系统媒体音量-1
+ ZtlManager.GetInstance().setLowerSystemVolume();
 ```
 
  ## 设置音量值
@@ -1286,7 +1275,8 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  参数说明：index：设置Android系统媒体音量值。返回值：0：设置成功；-1：设置失败。<br>
  示例：
 ```java
- ZtlManager.GetInstance().setSystemVolumeIndex(10);//设置 Android 系统媒体音量值为 10
+ //设置 Android 系统媒体音量值为 10
+ ZtlManager.GetInstance().setSystemVolumeIndex(10);
 ```
 
  ## 设置相机方向
@@ -1296,7 +1286,8 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  参数说明：orientation：0：0度；1：相机方向顺时针旋转90度；2：相机方向顺时针旋转180度；3：相机方向顺时针旋转270度。<br>
  示例：
 ```java
- ZtlManager.GetInstance().setCameraOrientation(1);//设置 Android 系统相机方向顺时针旋转 90 度
+ //设置 Android 系统相机方向顺时针旋转 90 度
+ ZtlManager.GetInstance().setCameraOrientation(1);
 ```
 
  ## 获取相机方向
@@ -1326,7 +1317,8 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  参数说明：bMisrror：true：镜像；false：非镜像。<br>
  示例：
 ```java
- ZtlManager.GetInstance().setCameraMirror(true);//设置 Android 系统相机为镜像
+ //设置 Android 系统相机为镜像
+ ZtlManager.GetInstance().setCameraMirror(true);
 ```
 
 # 其他
@@ -1338,7 +1330,8 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  备注：需系统固件支持。 验证方法见文末附注。<br>
  示例：
 ```java
- ZtlManager.GetInstance().openMonitor();//打开性能监控
+ //打开性能监控
+ ZtlManager.GetInstance().openMonitor();
 ```
 
  ## 获取CPU可用频率
@@ -1360,7 +1353,8 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  参数说明：cpuFreq：设置Android系统CPU频率。
  示例：
 ```java
- ZtlManager.GetInstance().setCPUFreq("1008000");//设置CPU频率为108000。
+ //设置CPU频率为108000。
+ ZtlManager.GetInstance().setCPUFreq("1008000");
 ```
 
 # 附注
