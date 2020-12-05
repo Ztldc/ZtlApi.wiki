@@ -242,7 +242,8 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  描述：设置 Android 系统进入休眠状态<br>
  备注：需系统固件支持。 验证方法见文末附注。<br>
  说明：使用该接口不需要权限。在休眠状态下需定时执行唤醒语句，否则需要重启机器才能唤醒。<br>
- 注意：如果需要休眠后，要使当前 activity 继续运行，则需添加权限： <uses-permission android:name="android.permission.WAKE_LOCK" /> <br>
+ 注意：如果需要休眠后，要使当前 activity 继续运行，<br>
+ 则需添加权限：<uses-permission android:name="android.permission.WAKE_LOCK" /> <br>
  然后在 activity 里写： getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);<br>
  示例：
 ```java
