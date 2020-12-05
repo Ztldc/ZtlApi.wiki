@@ -243,7 +243,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  备注：需系统固件支持。 验证方法见文末附注。<br>
  说明：使用该接口不需要权限。在休眠状态下需定时执行唤醒语句，否则需要重启机器才能唤醒。<br>
  注意：如果需要休眠后，要使当前 activity 继续运行，<br>
- 则需添加权限：<uses-permission android:name="android.permission.WAKE_LOCK" /> <br>
+ 则需添加权限：android:name="android.permission.WAKE_LOCK" <br>
  然后在 activity 里写： getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);<br>
  示例：
 ```java
@@ -664,9 +664,9 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  参数说明：bAuto：true：自动获取；false：手动设置。<br>
  备注：需要程序成为系统程序或申请相关权限：
  android:sharedUserId="android.uid.system" <!--成为系统程序-->
- <permission android:name="android.permission.WRITE_SETTINGS"/>
- <permission android:name="android.permission.WRITE_SECURE_SETTINGS"/>
- <permission android:name="android.permission.SET_TIME_ZONE"/>
+ android:name="android.permission.WRITE_SETTINGS"
+ android:name="android.permission.WRITE_SECURE_SETTINGS"
+ android:name="android.permission.SET_TIME_ZONE"
  示例：
 ```java
  //设置 Android 设备系统时区为自动获取
@@ -690,9 +690,9 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  参数说明：bAuto：true：自动获取；false：手动设置。<br>
  备注：需要程序成为系统程序或申请相关权限：
  android:sharedUserId="android.uid.system" <!--成为系统程序-->
- <permission android:name="android.permission.WRITE_SETTINGS"/>
- <permission android:name="android.permission.WRITE_SECURE_SETTINGS"/>
- <permission android:name="android.permission.SET_TIME_ZONE"/>
+ android:name="android.permission.WRITE_SETTINGS"
+ android:name="android.permission.WRITE_SECURE_SETTINGS"
+ android:name="android.permission.SET_TIME_ZONE"
  示例：
 ```java
  //设置 Android 设备系统日期与时间为自动获取
@@ -958,7 +958,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
 
  函数：public String getLocalIpAddress()<br>
  描述：获取 Android 系统 IPv4 地址<br>
- 备注：需要申请权限：<permission android:name="android.permission.ACCESS_NETWORK_STATE"/><br>
+ 备注：需要申请权限：android:name="android.permission.ACCESS_NETWORK_STATE"<br>
  参数说明：返回值：Android设备APv4地址。<br>
  示例：
 ```java
@@ -970,7 +970,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  函数：public int getNetWorkType()<br>
  描述：获取 Android 系统当前连接的网络类型<br>
  备注：一般用于检测 wifi 和以太网同时连接时判断连接的是哪个网络。<br>
- 需要申请权限：<permission android:name="android.permission.ACCESS_NETWORK_STATE"/><br>
+ 需要申请权限：android:name="android.permission.ACCESS_NETWORK_STATE"<br>
  参数说明：返回值：Android设备APv4地址。<br>
  示例：
 ```java
