@@ -110,7 +110,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
   * [获取4G模块IMEI信息](#获取4G模块IMEI信息)
   * [获取SIM卡TEL信息](#获取SIM卡TEL信息)
   * [获取SIM卡ICCID信息](#获取SIM卡ICCID信息)
-  * [获取SIM卡IMSI信息](#获取 SIM 卡 IMSI 信息)
+  * [获取SIM卡IMSI信息](#获取SIM卡IMSI信息)
   * [获取SIM卡运营商信息](#获取SIM卡运营商信息)
 
 * 5 [文件](#文件)
