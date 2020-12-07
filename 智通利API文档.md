@@ -1128,7 +1128,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  String simIMSI = ZtlManager.GetInstance().getSimImsi(); //simIMSI 为获取到的 Android 系统 SIM 卡的号码信息
 ```
 
- ## 获取 SIM 卡运营商信息
+ ## 获取SIM卡运营商信息
 
  函数：public String getSimOperator()<br>
  描述：获取 Android 系统 SIM 卡的运营商信息<br>
