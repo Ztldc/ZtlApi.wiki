@@ -50,7 +50,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
   * [获取设置的开机自启动APP的类名](#获取设置的开机自启动APP的类名)
   * [启动另一个APP](#启动另一个APP)
   * [静默安装APK](#静默安装APK)
-  * [静默安装APK(无需root权限)](#静默安装APK(无需root权限))
+  * [静默安装APK](#静默安装APK)
   * [卸载APP](#卸载APP)
   * [静默安装APK并且重启系统](#静默安装APK并且重启系统)
   * [安装APP并启动安装的APP](#安装APP并启动安装的APP)
@@ -494,11 +494,11 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  ZtlManager.GetInstance().installAppSilent("/sdcard/test.apk");
 ```
 
- ## 静默安装APK(无需root权限)
+ ## 静默安装APK
 
  函数：public void installApp(String filePath)<br>
  描述：静默安装指定路径的 APK 文件<br>
- 备注：需系统固件支持。 验证方法见文末附注。<br>
+ 备注：此接口无需系统权限，但需系统固件支持。 验证方法见文末附注。<br>
  参数说明：filePath：APK文件安装路径。<br>
  示例：
 ```java
