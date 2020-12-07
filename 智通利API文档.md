@@ -46,8 +46,8 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
   * [设置生成序列号](#设置生成序列号)
   * [获取生成的序列号](#获取生成的序列号)
   * [设置开机自启动](#设置开机自启动)
-  * [获取设置的开机自启动APP包名](#获取设置的开机自启动APP包名)
-  * [获取设置的开机自启动APP的类名](#获取设置的开机自启动APP类名)
+  * [获取设置的开机自启动APP的包名](#获取设置的开机自启动APP的包名)
+  * [获取设置的开机自启动APP的类名](#获取设置的开机自启动APP的类名)
   * [启动另一个APP](#启动另一个APP)
   * [静默安装APK](#静默安装APK)
   * [静默安装APK(无需root权限)](#静默安装APK(无需root权限))
@@ -451,7 +451,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  ZtlManager.GetInstance.setBootPackageActivity("com.android.settings","com.android.settings.Settings");
 ```
 
- ## 获取开机自启动APP包名
+ ## 获取设置的开机自启动APP的包名
 
  函数：public String getBootPackageName()<br>
  描述：获取 Android 设备开机自启动的 APP 包名<br>
