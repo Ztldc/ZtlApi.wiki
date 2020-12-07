@@ -703,7 +703,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
 
  函数：public void setSchedulePowerOff(int hour, int minute, boolean enableSchedulPowerOff)<br>
  描述：设置 Android 系统定时关机，有效期为每天<br>
- 参数说明：hour：时(0 <= hour < 24)；minute：分(0 <= minute < 60);enableSchedulPowerOn:使能/关闭定时关机<br>
+ 参数说明：hour：时(0 <= hour < 24)；minute：分(0 <= minute < 60);enableSchedulPowerOff:使能/关闭定时关机<br>
  备注：使能或者关闭定时开关机功能，直接设置第三个参数为true(使能)/false(关闭)<br>
  示例：
 ```java
