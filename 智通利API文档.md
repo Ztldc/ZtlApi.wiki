@@ -1040,7 +1040,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
 
  函数：public String getIPv4(String nettype)<br>
  描述：获取 Android 设备指定网络的 IPv4 地址。<br>
- 参数说明：nettype：ech0：以太网；wlan0：wifi；pppo：电话卡。返回值：获取到的IPv4地址<br>
+ 参数说明：nettype：ech0：以太网；wlan0：wifi；ppp0：电话卡。返回值：获取到的IPv4地址<br>
  示例：
 ```java
  String getIPv4address = ZtlManager.GetInstance().getIPv4("wlan0"); //getIPv4address 为获取到的wifi IPv4地址
