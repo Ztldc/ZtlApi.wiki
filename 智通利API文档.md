@@ -314,7 +314,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  ZtlManager.GetInstance.setLauncher("com.ztl.test","com.ztl.test.MainActivity");
 ```
 
- ## 判断包名对应的 APP 是否存在
+ ## 判断包名对应的APP是否存在
 
  函数：public boolean isAppExist(String pkgName)<br>
  描述：判断包名对应的 APP 是否存在设备中<br>
