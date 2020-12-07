@@ -545,7 +545,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
 
  函数：public void keepActivity(String pkgName)<br>
  备注：需要验证系统是否支持；验证方法：adb shell pm path com.ztl.appservice<br>
- 描述：保持APP置顶状态。在程序被切换到后台或关闭时，自动返回或启动该 app。保持该 app 在前端。用于售 货机 ATM 广告机 等必须保活的应用。当需要打开系统设置界面或运行其他 app 暂时进行其 他设置时，请先调用取消接口。否则会一直保持 app 置顶导致无法操作。<br>
+ 描述：保持APP置顶状态。在程序被切换到后台或关闭时，自动返回或启动该 app。保持该 app 在前端。用于售货机 ATM 广告机 等必须保活的应用。当需要打开系统设置界面或运行其他 app 暂时进行其他设置时，请先调用取消接口。否则会一直保持 app 置顶导致无法操作。<br>
  参数说明：pkgName：需要保持置顶的APP<br>
  示例：
 ```java
