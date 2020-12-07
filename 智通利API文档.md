@@ -106,7 +106,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
   * [获取指定网络的IPv4地址](#获取指定网络的IPv4地址)
   * [设置以太网配置信息](#设置以太网配置信息)
   * [设置WIFI配置信息](#设置WIFI配置信息)
-  * [启用/禁用4G模块断线自动重连](#启用/禁用4G模块断线自动重连)
+  * [启用或禁用4G模块断线自动重连](#启用或禁用4G模块断线自动重连)
   * [获取4G模块IMEI信息](#获取4G模块IMEI信息)
   * [获取SIM卡TEL信息](#获取SIM卡TEL信息)
   * [获取SIM卡ICCID信息](#获取SIM卡ICCID信息)
@@ -1072,7 +1072,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  ZtlManager.GetInstance().setWifiIP("ztldz","12345678", true, "192.168.101.111", "255.255.255.0", "192.168.101.5", "192.168.101.1", "192.168.101.2");
 ```
 
- ## 启用/禁用4G模块断线自动重连
+ ## 启用或禁用4G模块断线自动重连
 
  函数：public void enable4GReset(boolean bEnable)<br>
  描述：启用或禁用 4G 模块断线自动重连。<br>
@@ -1082,18 +1082,6 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
 ```java
  //设置 Android 使能 4G 模块断线自动重连
  ZtlManager.GetInstance().enable4GReset(true)
-```
-
- ## 启用/禁用4G模块断线自动重连
-
- 函数：public void enable4GReset(boolean bEnable)<br>
- 描述：启用或禁用 4G 模块断线自动重连。<br>
- 备注：需系统固件支持。 验证方法见文末附注。一般用于没有 4G 模块掉线自动重连的固件。批量生产请在 build.prop 中添加：persist.ztl.4greset=0/1<br>
- 参数说明：bEnable：true：使能4G模块掉线重连；false：不使能4G模块掉线重连。<br>
- 示例：
-```java
- //设置 Android 使能 4G 模块断线自动重连
- ZtlManager.GetInstance().enable4GReset(true);
 ```
 
  ## 获取4G模块IMEI信息
