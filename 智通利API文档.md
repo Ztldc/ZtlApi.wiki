@@ -37,7 +37,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
   * [恢复出厂设置](#恢复出厂设置)
   * [打开设置界面](#打开设置界面)
   * [打开WiFi界面](#打开WiFi界面)
-  * [打开/关闭导航栏与状态栏](#打开/关闭导航栏与状态栏)
+  * [打开或关闭导航栏与状态栏](#打开或关闭导航栏与状态栏)
   * [获取当前导航栏状态](#获取当前导航栏状态)
   * [设置USB调试状态](#设置USB调试状态)
   * [获取USB调试状态](#获取USB调试状态)
@@ -355,7 +355,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  ZtlManager.GetInstance().startWifiSettings();
 ```
 
- ## 打开/关闭导航栏与状态栏
+ ## 打开或关闭导航栏与状态栏
 
  函数：public void openSystemBar(boolean bOpen)<br>
  描述：是否已打开 Android 设备导航栏与状态栏<br>
