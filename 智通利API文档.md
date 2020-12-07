@@ -1000,7 +1000,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  ZtlManager.GetInstance().stopKeepWifiConnect();
 ```
 
- ## 禁用或启用网络 ADB
+ ## 禁用或启用网络ADB
 
  函数：public void setNetAdb(boolea bEnable)<br>
  描述：启用：在没有 OTG 线的情况下，可启用网络 adb 连接网线进行调试。禁用：可保护主板信息不外泄。<br>
@@ -1059,7 +1059,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  ZtlManager.GetInstance().setEthIP(false, "192.168.101.112", "255.255.255.0", "192.168.101.5", "192.168.101.1", "192.168.101.2");
 ```
 
- ## 设置 WIFI 配置信息
+ ## 设置WIFI配置信息
 
  函数：public void setWifiIP(String ssid, String psw, boolean bStatic, String ip, String mask, String gate, String dns, String dns2)<br>
  描述：设置 Android 设备 wifi 配置信息，如：ip 地址等。<br>
