@@ -989,7 +989,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  ZtlManager.GetInstance().keepWifiConnect("ZTLDZ","12345678");
 ```
 
- ## 指定 wifi 停止掉线重连
+ ## 指定wifi停止掉线重连
 
  函数：public void stopKeepWifiConnect()<br>
  描述：将 keepWifiConnect 配置的 wifi 不自动重连。此功能不会导致当前的 wifi 断开或关闭。<br>
