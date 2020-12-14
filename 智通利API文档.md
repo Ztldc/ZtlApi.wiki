@@ -443,7 +443,10 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
 
  函数：public void setBootPackageActivity(String pkgName,String pkgActivity)<br>
  描述：设置 Android 系统开机自启动 APP 包名和 类名<br>
- 用途：如果嫌广播自启动麻烦，则可调用此接口。但这个接口和广播自启动一样，需要程序 启动一次。如果是生产环境中需要大批量多机器部署，则不现实。此时，可通过厂家发布固 件内置 app，并将该 app 自启动。此 api 只支持一个 app。多次设置，只有最后一次设置有 效。弊端：修改 build.prop 内置成系统应用(system/app 目录下)无法通过正常安装更新版 本。<br>
+ 用途：如果嫌广播自启动麻烦，则可调用此接口。但这个接口和广播自启动一样，需要程序启动一次。如果是生产环境中需要大批量多机器部署，则不现实。此时，可通过厂家发布固件内置 app，并将该 app 自启动。此 api 只支持一个 app。多次设置，只有最后一次设置有效。弊端：修改 build.prop 内置成系统应用(system/app 目录下)无法通过正常安装更新版本。<br>
+ build.prop修改方法：<br>
+ persist.sys.bootPkgName=com.ztl.test(填入需要自启动的包名)<br>
+ persist.sys.bootPkgActivity=com.ztl.test.MainActivity(填入需要自启动的类名)<br>
  参数说明：pkgName：APP包名；pkgActivity：APP类名<br>
  示例：
 ```java
