@@ -553,7 +553,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  参数说明：pkgName：需要保持置顶的APP<br>
  示例：
 ```java
- //保持包名为"com.dc.test"的 APP 置定状态
+ //保持包名为"com.dc.test"的 APP 置顶状态
  ZtlManager.GetInstance().keepActivity("com.dc.test");
 ```
 
@@ -561,7 +561,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
 
  函数：public void unKeepActivity()<br>
  备注：需要验证系统是否支持；验证方法：adb shell pm path com.ztl.appservice<br>
- 描述：取消守护进程，取消置定状态。<br>
+ 描述：取消守护进程，取消置顶状态。<br>
  示例：
 ```java
  //取消守护进程
