@@ -23,6 +23,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
   * [获取系统SDK版本](#获取系统SDK版本)
   * [获取设备唯一ID](#获取设备唯一ID)
   * [获取内部存储大小](#获取内部存储大小)
+  * [获取剩余存储大小](#获取剩余存储大小)
   * [获取剩余运行内存](#获取剩余运行内存)
   * [获取内部SD卡路径](#获取内部SD卡路径)
   * [获取外部SD卡路径](#获取外部SD卡路径)
@@ -196,6 +197,16 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  示例：
 ```java
  long MemorySize = ZtlManager.GetInstance().getTotalInternalMemorySize();//MemorySize 为获取到设备内部存储大小(字节)
+```
+
+ ## 获取剩余存储大小
+
+ 函数：public long getFreeMemory()<br>
+ 描述：获取内部剩余存储空间大小<br>
+ 用途：可以写一些监听内存的代码，转换 GB 需要将返回的结果/1024/1024/1024<br>
+ 示例：
+```java
+ long freeMemory = ZtlManager.GetInstance().getFreeMemory();//freeMemory 为获取到设备剩余存储大小(字节)
 ```
 
  ## 获取剩余运行内存
