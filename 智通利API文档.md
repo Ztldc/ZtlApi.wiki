@@ -34,6 +34,8 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
   * [重启](#重启)
   * [截取当前屏幕](#截取当前屏幕)
   * [设置系统桌面](#设置系统桌面)
+  * [设置系统桌面(不需要添加桌面属性)](#设置系统桌面(不需要添加桌面属性))
+  * [获取设置的系统桌面包名](#获取设置的系统桌面包名)
   * [判断包名对应的APP是否存在](#判断包名对应的APP是否存在)
   * [恢复出厂设置](#恢复出厂设置)
   * [打开设置界面](#打开设置界面)
@@ -314,7 +316,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  函数：public void setLauncher(String pkgage,String Activity)<br>
  描述：设置 Android 系统桌面，需要设置的 APP 必须已存在，否则设置不成功，且不报错。如果需要恢复成默认桌面，参数传入 null 即可。<br>
  备注：需系统固件支持。 验证方法见文末附注。<br>
- 参数说明：path：保存截图路径。fileName：文件名，后缀名需要为.png<br>
+ 参数说明：pkgage：需要设置桌面的APP包名。Activity：需要设置桌面的APP类名<br>
  示例：
 ```java
  /** 注意：设置的程序需要有以下属性成为桌面程序：
@@ -323,6 +325,27 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  */
  //替换Android系统桌面
  ZtlManager.GetInstance.setLauncher("com.ztl.test","com.ztl.test.MainActivity");
+```
+
+ ## 设置系统桌面(不需要添加桌面属性)
+
+ 函数：public void setDesktop(String pkgage)<br>
+ 描述：设置 Android 系统桌面，需要设置的 APP 必须已存在，否则设置不成功，且不报错。如果需要恢复成默认桌面，参数传入 null 即可。<br>
+ 参数说明：pkgage：需要设置桌面的APP包名<br>
+ 示例：
+```java
+ //替换Android系统桌面
+ ZtlManager.GetInstance.setDesktop("com.ztl.test");
+```
+
+ ## 获取设置的系统桌面包名
+
+ 函数：public String getDesktop()<br>
+ 描述：获取设置的系统桌面包名<br>
+ 参数说明：返回值：返回设置的系统桌面包名<br>
+ 示例：
+```java
+ String desktop = ZtlManager.GetInstance.getDesktop(); //desktop为获取的系统桌面包名
 ```
 
  ## 判断包名对应的APP是否存在
