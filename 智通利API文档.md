@@ -34,7 +34,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
   * [重启](#重启)
   * [截取当前屏幕](#截取当前屏幕)
   * [设置系统桌面](#设置系统桌面)
-  * [设置系统桌面(不需要添加桌面属性)](#设置系统桌面(不需要添加桌面属性))
+  * [设置普通APP为系统桌面](#设置普通APP为系统桌面)
   * [获取设置的系统桌面包名](#获取设置的系统桌面包名)
   * [判断包名对应的APP是否存在](#判断包名对应的APP是否存在)
   * [恢复出厂设置](#恢复出厂设置)
@@ -327,7 +327,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  ZtlManager.GetInstance.setLauncher("com.ztl.test","com.ztl.test.MainActivity");
 ```
 
- ## 设置系统桌面(不需要添加桌面属性)
+ ## 设置普通APP为系统桌面
 
  函数：public void setDesktop(String pkgage)<br>
  描述：设置 Android 系统桌面，需要设置的 APP 必须已存在，否则设置不成功，且不报错。如果需要恢复成默认桌面，参数传入 null 即可。<br>
