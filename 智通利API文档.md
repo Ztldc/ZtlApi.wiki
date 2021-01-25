@@ -130,7 +130,8 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
   * [获取系统当前音量](#获取系统当前音量)
   * [增大音量](#增大音量)
   * [降低音量](#降低音量)
-  * [设置音量值](#设置音量值)
+  * [设置媒体音量值](#设置媒体音量值)
+  * [设置铃声音量值](#设置铃声音量值)
   * [设置相机方向](#设置相机方向)
   * [获取相机方向](#获取相机方向)
   * [判断相机是否镜像](#判断相机是否镜像)
@@ -1307,7 +1308,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  ZtlManager.GetInstance().setLowerSystemVolume();
 ```
 
- ## 设置音量值
+ ## 设置媒体音量值
 
  函数：public int setSystemVolumeIndex(int index)<br>
  描述：设置 Android 系统媒体音量值<br>
@@ -1316,6 +1317,17 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
 ```java
  //设置 Android 系统媒体音量值为 10
  ZtlManager.GetInstance().setSystemVolumeIndex(10);
+```
+
+ ## 设置铃声音量值
+
+ 函数：public void setSystemVolumeValue(int value)<br>
+ 描述：设置 Android 系统媒体音量值<br>
+ 参数说明：value：设置Android系统铃声音量值。<br>
+ 示例：
+```java
+ //设置 Android 系统铃声音量值为 5
+ ZtlManager.GetInstance().setSystemVolumeValue(5);
 ```
 
  ## 设置相机方向
