@@ -1,4 +1,4 @@
-# 版本3.3
+# 版本3.4
 
 ## 导入JAR并初始化单件对象
 * 1.导入ZtlManager包
@@ -131,7 +131,9 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
   * [增大音量](#增大音量)
   * [降低音量](#降低音量)
   * [设置媒体音量值](#设置媒体音量值)
-  * [设置铃声音量值](#设置铃声音量值)
+  * [设置指定音量的音量值](#设置指定音量的音量值)
+  * [获取指定音量的音量值](#获取指定音量的音量值)
+  * [获取指定音量的最大音量值](#获取指定音量的最大音量值)
   * [设置相机方向](#设置相机方向)
   * [获取相机方向](#获取相机方向)
   * [判断相机是否镜像](#判断相机是否镜像)
@@ -1319,15 +1321,36 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  ZtlManager.GetInstance().setSystemVolumeIndex(10);
 ```
 
- ## 设置铃声音量值
+ ## 设置指定音量的音量值
 
- 函数：public void setSystemVolumeValue(int value)<br>
- 描述：设置 Android 系统媒体音量值<br>
- 参数说明：value：设置Android系统铃声音量值。<br>
+ 函数：public void setVolume(int streamType, int value)<br>
+ 描述：设置 Android 系统指定音量的音量值<br>
+ 参数说明：streamType：填入需要调整的音量，如：2：铃声音量  3：媒体音量  4：闹钟音量  value：设置Android系统铃声音量值。<br>
+ 备注：需系统固件支持。 验证方法见文末附注。<br>
  示例：
 ```java
  //设置 Android 系统铃声音量值为 5
- ZtlManager.GetInstance().setSystemVolumeValue(5);
+ ZtlManager.GetInstance().setVolume(2, 5);
+```
+
+ ## 获取指定音量的音量值
+
+ 函数：public int getVolume(int streamType)<br>
+ 描述：获取 Android 系统指定音量的音量值<br>
+ 参数说明：streamType：填入需要调整的音量，如：2：铃声音量  3：媒体音量  4：闹钟音量<br>
+ 示例：
+```java
+ int value = ZtlManager.GetInstance().getVolume(2); //value为获取到的Android系统铃声音量
+```
+
+ ## 获取指定音量的最大音量值
+
+ 函数：public int getMaxVolume(int streamType)<br>
+ 描述：获取 Android 系统指定音量的最大音量值<br>
+ 参数说明：streamType：填入需要调整的音量，如：2：铃声音量  3：媒体音量  4：闹钟音量<br>
+ 示例：
+```java
+ int maxValue = ZtlManager.GetInstance().getMaxVolume(2); //maxValue为获取到的Android系统铃声音量
 ```
 
  ## 设置相机方向
