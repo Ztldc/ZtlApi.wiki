@@ -1,4 +1,4 @@
-# 版本3.4
+# 版本3.7
 
 ## 导入JAR并初始化单件对象
 * 1.导入ZtlManager包
@@ -48,6 +48,13 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
   * [获取OTG口连接状态](#获取OTG口连接状态)
   * [设置生成序列号](#设置生成序列号)
   * [获取生成的序列号](#获取生成的序列号)
+  * [判断系统是否支持看门狗功能](#判断系统是否支持看门狗功能)
+  * [打开看门狗并喂狗](#打开看门狗并喂狗)
+  * [关闭看门狗](#关闭看门狗)
+  * [判断看门狗是否正在运行](#判断看门狗是否正在运行)
+  * [读取看门狗的值](#读取看门狗的值)
+  * [设置锁屏](#设置锁屏)
+  * [锁屏](#锁屏)
   * [设置开机自启动](#设置开机自启动)
   * [获取设置的开机自启动APP的包名](#获取设置的开机自启动APP的包名)
   * [获取设置的开机自启动APP的类名](#获取设置的开机自启动APP的类名)
@@ -474,6 +481,75 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  示例：
 ```java
  String sn = ZtlManager.GetInstance().getBuildSerial();//sn 为获取到的 Android 设备生成的序列号
+```
+
+ ## 判断系统是否支持看门狗功能
+
+ 函数：public boolean hasWatchDog()<br>
+ 描述：判断系统是否支持看门狗功能<br>
+ 参数说明：返回值：true：支持 false：不支持<br>
+ 示例：
+```java
+ boolean isHas = ZtlManager.GetInstace().hasWatchDog();//isHas 为判断系统是否支持看门狗功能
+```
+
+ ## 打开看门狗并喂狗
+
+ 函数：public boolean openWatchDog()<br>
+ 描述：打开看门狗，并且进行喂狗，默认一分钟喂3次狗<br>
+ 参数说明：返回值：true：打开成功 false：打开失败<br>
+ 示例：
+```java
+ boolean isOpen = ZtlManager.GetInstace().openWatchDog();//isOpen 为是否打开看门狗功能
+```
+
+ ## 关闭看门狗
+
+ 函数：public boolean closeWatchDog()<br>
+ 描述：关闭看门狗，停止喂狗<br>
+ 参数说明：返回值：true：关闭成功 false：关闭失败<br>
+ 示例：
+```java
+ boolean isClose = ZtlManager.GetInstace().closeWatchDog();//isClose 为是否已关闭看门狗
+```
+
+ ## 判断看门狗是否正在运行
+
+ 函数：public boolean isRunWatchDog()<br>
+ 描述：判断看门狗是否正在运行<br>
+ 参数说明：返回值：true：看门狗正在运行 false：看门狗未运行<br>
+ 示例：
+```java
+ boolean isRun = ZtlManager.GetInstace().isRunWatchDog();//isRun 为判断看门狗是否正在运行
+```
+
+ ## 读取看门狗的值
+
+ 函数：public String watchDogValue()<br>
+ 描述：判断看门狗是否正在运行<br>
+ 参数说明：返回值：1:打开看门狗 2：看门狗喂狗 3：关闭看门狗<br>
+ 示例：
+```java
+ String value = ZtlManager.GetInstace().watchDogValue();//value 为获取到的看门狗的值
+```
+
+ ## 设置锁屏
+
+ 函数：public void lockScreenSettings(boolean bEnable, String password)<br>
+ 描述：设置安卓系统锁屏密码，设置完成后不会直接锁屏，需要调用lockScreen()接口。需要固件支持<br>
+ 参数说明：参数：bEnable:true：启用锁屏 false：不启用 password：设置锁屏密码<br>
+ 示例：
+```java
+ ZtlManager.GetInstace().lockScreenSettings(true, "123456");//启用锁屏，设置密码为123456
+```
+
+ ## 锁屏
+
+ 函数：public void lockScreen()<br>
+ 描述：使用lockScreenSettings()接口设置密码后，调用此接口即可设置锁屏，需要固件支持<br>
+ 示例：
+```java
+ ZtlManager.GetInstace().lockScreen();//设置Android系统锁屏
 ```
 
  ## 设置开机自启动
