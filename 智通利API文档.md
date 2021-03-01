@@ -48,6 +48,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
   * [获取OTG口连接状态](#获取OTG口连接状态)
   * [设置生成序列号](#设置生成序列号)
   * [获取生成的序列号](#获取生成的序列号)
+  * [判断4G网络故障代码](#判断4G网络故障代码)
   * [判断系统是否支持看门狗功能](#判断系统是否支持看门狗功能)
   * [打开看门狗并喂狗](#打开看门狗并喂狗)
   * [关闭看门狗](#关闭看门狗)
@@ -481,6 +482,29 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  示例：
 ```java
  String sn = ZtlManager.GetInstance().getBuildSerial();//sn 为获取到的 Android 设备生成的序列号
+```
+
+ ## 判断4G网络故障代码
+
+ 函数：public static String get4gStatic(Context context)<br>
+ 描述：判断4G网络故障代码，可用于获取到故障代码时，代码添加处理代码<br>
+ 参数说明：参数说明：context：传入上下文，如：MainActivity.this等。<br>返回值：null：需要更新助手；<br>-101：助手没有可获取这个关键字值；<br>
+0：4G网络正常<br>
+1：没网络，但以注册<br>
+-1002：4G的GPIO错误<br>
+-2：4G模块断电状态<br>
+-3：4G模块上电状态<br>
+-4：没有注册，没有搜索到运营商<br>
+-5：没有注册，正在搜索或正在注册<br>
+-6：拒绝注册<br>
+-7：信号错误或没插卡<br>
+-8：未知错误<br>
+-9：CGREG未知错误<br>
++CGREG 1：启用网络注册未经请求的结果代码<br>
++CGREG 2：启用网络注册和位置信息未经请求的结果代码<br>
+ 示例：
+```java
+ String state = ZtlManager.GetInstance().get4gStatic(this);//state 为获取到的4G故障码
 ```
 
  ## 判断系统是否支持看门狗功能
