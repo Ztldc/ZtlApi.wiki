@@ -117,6 +117,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
   * [获取指定网络的IPv4地址](#获取指定网络的IPv4地址)
   * [设置以太网配置信息](#设置以太网配置信息)
   * [设置WIFI配置信息](#设置WIFI配置信息)
+  * [设置WIFI热点](#设置WIFI热点)
   * [启用或禁用4G模块断线自动重连](#启用或禁用4G模块断线自动重连)
   * [获取4G模块IMEI信息](#获取4G模块IMEI信息)
   * [获取SIM卡TEL信息](#获取SIM卡TEL信息)
@@ -1222,6 +1223,17 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
 ```java
  //设置连接 wifi 模式为静态设置，ip 地址为 192.168.101.111，子网掩码地址为： 255.255.255.0，网关地址为：192.168.101.5，dns 地址为：192.168.101.1，dns2 地址为： 192.168.101.2
  ZtlManager.GetInstance().setWifiIP("ztldz","12345678", true, "192.168.101.111", "255.255.255.0", "192.168.101.5", "192.168.101.1", "192.168.101.2");
+```
+
+ ## 设置WIFI热点
+
+ 函数：public void setWifiApConfig(String SSID, String Password, int channel, int WifiMode, boolean enable)<br>
+ 描述：设置 Android 设备 wifi 热点配置信息<br>
+ 参数说明：SSID：热点名称。Password：热点密码。channel：频段设置，如149；153；157；161；165。WifiMode：设置WiFi频段，如：0:2.4G;1:5G。enable：taur：打开热点；false：关闭热点<br>
+ 示例：
+```java
+ //设置打开wifi热点名称为：ztldz；wifi密码为12345678；频段设置为157；wifi频段设置为5G.
+ ZtlManager.GetInstance().setWifiApConfig("ztldz","12345678", 157, 1, true);
 ```
 
  ## 启用或禁用4G模块断线自动重连
