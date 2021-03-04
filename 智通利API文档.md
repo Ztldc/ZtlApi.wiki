@@ -104,6 +104,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
   * [获取触摸方向](#获取触摸方向)
   * [获取支持的分辨率列表](#获取支持的分辨率列表)
   * [设置分辨率](#设置分辨率)
+  * [设置桌面壁纸](#设置桌面壁纸)
 
 * 4 [网络](#网络)
   * [获取MAC地址](#获取MAC地址)
@@ -1093,6 +1094,26 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
 ```java
  //设置系统输出分辨率为 1920x1080 模式
  ZtlManager.GetInstance().setScreenMode("1920x1080@60p");
+```
+
+ ## 设置桌面壁纸
+
+ 函数：public void setWallpaper(String filePath)<br>
+ 描述：设置Android系统桌面壁纸，需要固件支持<br>
+ 参数说明：filePath:壁纸所在路径，如"/sdcard/1.png"<br>
+ 示例：
+```java
+ ZtlManager.GetInstace().setWallpaper("/sdcard/1.png");//设置Android系统桌面壁纸为/sdcard/目录下的1.png
+```
+
+ ## 设置字体大小
+
+ 函数：public void setFontSize(int index)<br>
+ 描述：设置Android系统字体大小<br>
+ 参数说明：index：1：较小; 2：正常; 3：较大; 4：最大<br>
+ 示例：
+```java
+ ZtlManager.GetInstace().setFontSize(4);//设置Android系统字体为最大显示
 ```
 
 # 网络
