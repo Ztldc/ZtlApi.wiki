@@ -1,4 +1,4 @@
-# 版本4.2
+# 版本4.3
 
 ## 导入JAR并初始化单件对象
 * 1.导入ZtlManager包
@@ -1359,6 +1359,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
 
  ## 设置GPIO输出值
 
+ 方法1：<br>
  函数：public void setGpioValue(String port, int value)<br>
  描述：将对应的 GPIO 设置为输出模式，并设置输出电平<br>
  备注：这只是个简易接口，为 了更方便控制 GPIO 对象和提高执行效率，推荐使用 Gpio 类。<br>
@@ -1368,9 +1369,20 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  //设置 GPIO7_A5 为输出高电平
  ZtlManager.GetInstance().setGpioValue("GPIO7_A5 ",1);
 ```
+ 方法2：<br>
+ 函数：public void setGpioValue(int type, int value)<br>
+ 描述：将对应的 GPIO 设置为输出模式，并设置输出电平<br>
+ 备注：这只是个简易接口，为 了更方便控制 GPIO 对象和提高执行效率，推荐使用 Gpio 类。<br>
+ 参数说明：type：GPIO口，具体IO口号参考IO口对应列表，如0：对应规格书中的GPIO0_C2；value：1：输出高电平；0：输出低电平<br>
+ 示例：
+```java
+ //设置 GPIO0_C2 为输出高电平
+ ZtlManager.GetInstance().setGpioValue(0, 1);
+```
 
  ## 获取GPIO值
 
+ 方法1：<br>
  函数：public int getGpioValue(String port, String direction)<br>
  描述：获取指定 GPIO 的值。<br>
  参数说明：port：GPIO口，具体IO口号参考IO口对应列表；direction：in：输入；out：输出。返回值：GPIO的输出值<br>
@@ -1378,9 +1390,19 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
 ```java
  int value = ZtlManager.GetInstance().getGpioValue("GPIO7_A5", "out"); //value 为获取到的 GPIO 输出值
 ```
+ 方法2：<br>
+ 函数：public int getGpioValue(int type, String direction)<br>
+ 描述：获取指定 GPIO 的值。<br>
+ 参数说明：type：GPIO口，具体IO口号参考IO口对应列表，如0：对应规格书中的GPIO0_C2；direction：in：输入；out：输出。返回值：GPIO的输出值<br>
+ 示例：
+```java
+ int value = ZtlManager.GetInstance().getGpioValue(0, "out"); //value 为获取到的 GPIO 输出值
+```
+
 
  ## 设置GPIO方向
 
+ 方法1：<br>
  函数：public void setGpioDirection(String port, String direction)<br>
  描述：设置 GPIO 的方向。<br>
  参数说明：port：GPIO口，具体IO口号参考IO口对应列表；direction：in：输入；out：输出。<br>
@@ -1389,15 +1411,33 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  //设置 GPIO7_A5 为输入状态
  ZtlManager.GetInstance().setGpioDirection("GPIO7_A5", "in");
 ```
+ 方法2：<br>
+ 函数：public void setGpioDirection(int type, String direction)<br>
+ 描述：设置 GPIO 的方向。<br>
+ 参数说明：type：GPIO口，具体IO口号参考IO口对应列表，如0：对应规格书中的GPIO0_C2；direction：in：输入；out：输出。<br>
+ 示例：
+```java
+ //设置 GPIO0_C2 为输入状态
+ ZtlManager.GetInstance().setGpioDirection(0, "in");
+```
 
  ## 获取GPIO方向
 
+ 方法1:<br>
  函数：public String getGpioDirection(String port)<br>
  描述：获取 GPIO 的方向值。<br>
  参数说明：port：GPIO口，具体IO口号参考IO口对应列表；返回值：in：输入；out：输出。<br>
  示例：
 ```java
  String direction = ZtlManager.GetInstance().getGpioDirection("GPIO7_A5");//direction 为 GPIO7_A5 的方向值
+```
+ 方法2:<br>
+ 函数：public String getGpioDirection(int type)<br>
+ 描述：获取 GPIO 的方向值。<br>
+ 参数说明：type：GPIO口，具体IO口号参考IO口对应列表，如0：对应规格书中的GPIO0_C2；返回值：in：输入；out：输出。<br>
+ 示例：
+```java
+ String direction = ZtlManager.GetInstance().getGpioDirection(0);//direction 为 GPIO0_C2 的方向值
 ```
 
 # 媒体
