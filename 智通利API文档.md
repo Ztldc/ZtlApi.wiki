@@ -1362,7 +1362,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  方法1：<br>
  函数：public void setGpioValue(String port, int value)<br>
  描述：将对应的 GPIO 设置为输出模式，并设置输出电平<br>
- 备注：这只是个简易接口，为 了更方便控制 GPIO 对象和提高执行效率，推荐使用 Gpio 类。<br>
+ 备注：这只是个简易接口，为了更方便控制 GPIO 对象和提高执行效率，推荐使用 Gpio 类。<br>
  参数说明：port：GPIO口，具体IO口号参考IO口对应列表；value：1：输出高电平；0：输出低电平<br>
  示例：
 ```java
@@ -1370,19 +1370,20 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  ZtlManager.GetInstance().setGpioValue("GPIO7_A5 ",1);
 ```
  方法2：<br>
- 函数：public void setGpioValue(int type, int value)<br>
- 描述：将对应的 GPIO 设置为输出模式，并设置输出电平<br>
- 备注：这只是个简易接口，为 了更方便控制 GPIO 对象和提高执行效率，推荐使用 Gpio 类。<br>
- 参数说明：type：GPIO口，具体IO口号参考IO口对应列表，如0：对应规格书中的GPIO0_C2；value：1：输出高电平；0：输出低电平<br>
+ 函数：public int setGpioValue(int type, boolean bIn, boolean bHigh)<br>
+ 描述：设置IO口的方向并设置值<br>
+ 备注：这只是个简易接口，为了更方便控制 GPIO 对象和提高执行效率，推荐使用 Gpio 类。<br>
+ 参数说明：type：GPIO口，对应规格书中的编号，如1、2、3等；bIn：true：设置输入模式；false：设置输出模式；bHigh：true：设置高电平；false：设置低电平<br>
+ 返回值说明：-1：IO口输入错误或IO口打开失败；-2：系统不支持该接口；1：设置成功<br>
+ 注意：当第二个参数设置成true时(设置IO口为输入模式)，第三个参数设置无效。<br>
  示例：
 ```java
- //设置 GPIO0_C2 为输出高电平
- ZtlManager.GetInstance().setGpioValue(0, 1);
+ //设置规格书中IO口编号1为输出，并设置为高电平
+ ZtlManager.GetInstance().setGpioValue(1, false, true);
 ```
 
  ## 获取GPIO值
 
- 方法1：<br>
  函数：public int getGpioValue(String port, String direction)<br>
  描述：获取指定 GPIO 的值。<br>
  参数说明：port：GPIO口，具体IO口号参考IO口对应列表；direction：in：输入；out：输出。返回值：GPIO的输出值<br>
@@ -1390,19 +1391,20 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
 ```java
  int value = ZtlManager.GetInstance().getGpioValue("GPIO7_A5", "out"); //value 为获取到的 GPIO 输出值
 ```
- 方法2：<br>
- 函数：public int getGpioValue(int type, String direction)<br>
- 描述：获取指定 GPIO 的值。<br>
- 参数说明：type：GPIO口，具体IO口号参考IO口对应列表，如0：对应规格书中的GPIO0_C2；direction：in：输入；out：输出。返回值：GPIO的输出值<br>
+  方法2：<br>
+ 函数：public int getGpioValue(int type)<br>
+ 描述：获取指定GPIO口的值。<br>
+ 备注：这只是个简易接口，为了更方便控制 GPIO 对象和提高执行效率，推荐使用 Gpio 类。<br>
+ 参数说明：type：GPIO口，对应规格书中的编号，如1、2、3等；<br>
+ 返回值说明：-1：IO口输入错误或IO口打开失败；-2：系统不支持该接口；1：输入模式高电平；2：输入模式低电平；3：输出模式高电平；4：输出模式低电平<br>
  示例：
 ```java
- int value = ZtlManager.GetInstance().getGpioValue(0, "out"); //value 为获取到的 GPIO 输出值
+ //设置规格书中IO口编号1为输出，并设置为高电平
+ int value = ZtlManager.GetInstance().getGpioValue(1); //value为获取GPIO编号1的值
 ```
-
 
  ## 设置GPIO方向
 
- 方法1：<br>
  函数：public void setGpioDirection(String port, String direction)<br>
  描述：设置 GPIO 的方向。<br>
  参数说明：port：GPIO口，具体IO口号参考IO口对应列表；direction：in：输入；out：输出。<br>
@@ -1411,33 +1413,15 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  //设置 GPIO7_A5 为输入状态
  ZtlManager.GetInstance().setGpioDirection("GPIO7_A5", "in");
 ```
- 方法2：<br>
- 函数：public void setGpioDirection(int type, String direction)<br>
- 描述：设置 GPIO 的方向。<br>
- 参数说明：type：GPIO口，具体IO口号参考IO口对应列表，如0：对应规格书中的GPIO0_C2；direction：in：输入；out：输出。<br>
- 示例：
-```java
- //设置 GPIO0_C2 为输入状态
- ZtlManager.GetInstance().setGpioDirection(0, "in");
-```
 
  ## 获取GPIO方向
 
- 方法1:<br>
  函数：public String getGpioDirection(String port)<br>
  描述：获取 GPIO 的方向值。<br>
  参数说明：port：GPIO口，具体IO口号参考IO口对应列表；返回值：in：输入；out：输出。<br>
  示例：
 ```java
  String direction = ZtlManager.GetInstance().getGpioDirection("GPIO7_A5");//direction 为 GPIO7_A5 的方向值
-```
- 方法2:<br>
- 函数：public String getGpioDirection(int type)<br>
- 描述：获取 GPIO 的方向值。<br>
- 参数说明：type：GPIO口，具体IO口号参考IO口对应列表，如0：对应规格书中的GPIO0_C2；返回值：in：输入；out：输出。<br>
- 示例：
-```java
- String direction = ZtlManager.GetInstance().getGpioDirection(0);//direction 为 GPIO0_C2 的方向值
 ```
 
 # 媒体
