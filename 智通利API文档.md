@@ -1384,6 +1384,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
 
  ## 获取GPIO值
 
+ 方法1：<br>
  函数：public int getGpioValue(String port, String direction)<br>
  描述：获取指定 GPIO 的值。<br>
  参数说明：port：GPIO口，具体IO口号参考IO口对应列表；direction：in：输入；out：输出。返回值：GPIO的输出值<br>
