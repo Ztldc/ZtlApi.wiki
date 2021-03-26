@@ -1,4 +1,4 @@
-# 版本4.3
+# 版本4.4
 
 ## 导入JAR并初始化单件对象
 * 1.导入ZtlManager包
@@ -27,6 +27,8 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
   * [获取剩余运行内存](#获取剩余运行内存)
   * [获取内部SD卡路径](#获取内部SD卡路径)
   * [获取外部SD卡路径](#获取外部SD卡路径)
+  * [获取插入U盘个数](#获取插入U盘个数)
+  * [获取指定索引U盘路径](#获取指定索引U盘路径)
   * [获取U盘路径](#获取U盘路径)
   * [休眠](#休眠)
   * [唤醒](#唤醒)
@@ -253,11 +255,30 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  String externalSDCardPath = ZtlManager.GetInstance.getExternalSDCardPath();//externalSDCardPath 为 Android 设备外部 SD 卡路径
 ```
 
+ ## 获取插入U盘个数
+
+ 函数：public int getUSBDiskCount()<br>
+ 描述：获取 Android 设备插入U盘个数<br>
+ 示例：
+```java
+ int USBDiskCunt = ZtlManager.GetInstance.getUSBDiskCount();//USBDiskCunt 为 Android 设备插入U盘个数
+```
+
+ ## 获取指定索引U盘路径
+
+ 函数：public String getUSBDisk(int index)<br>
+ 描述：获取 Android 设备指定索引U盘路径，适用于有多个U盘时使用<br>
+ 参数说明：index：指定索引。<br>
+ 示例：
+```java
+ String USBPath = ZtlManager.GetInstance.getUSBDisk(1);//USBPath 为获取到的第1个U盘路径
+```
+
  ## 获取U盘路径
 
  函数：public String getUsbStoragePath()<br>
  描述：获取 Android 设备 USB 储存器路径<br>
- 备注：因为监听系统广播的 media_mounted 返回的路径各个平台都不统一，所以如果想获取 精确的 U 盘路径，推荐使用此接口。当 U 盘插入一段时间后，才能够返回正确的值。不插入 U 盘则返回 null。<br>
+ 备注：因为监听系统广播的 media_mounted 返回的路径各个平台都不统一，所以如果想获取精确的U盘路径，推荐使用此接口。当U盘插入一段时间后，才能够返回正确的值。不插入U盘则返回 null。<br>
  示例：
 ```java
  String usbPath = ZtlManager.GetInstance.getUsbStoragePath();//usbPath 为 Android 设备的 U 盘存储器路径
