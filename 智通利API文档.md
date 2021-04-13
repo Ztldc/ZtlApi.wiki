@@ -1460,6 +1460,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  chipID：写入的i2c器件地址，注意不要跟系统的起冲突，否则会导致系统加密校验失败起不来<br>
  addrLen：写入的地址长度，比如RC16就是1位地址长度(支持读取8位地址，也就是你只能在read接口和write接口参数1里传入0-255),RC128就是2位地址长度.具体看器件文档)<br>
  返回值：true：打开成功；false：打开失败<br>
+ 备注：这只是个简易接口，如需提高执行效率，推荐使用ZtlI2C类。<br>
  示例：
 ```java
  boolean openI2C = ZtlManager.GetInstance().openZtlI2C("/dev/i2c-1", 0x30, 1);
@@ -1473,6 +1474,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  参数说明：addr：写入的地址，如：0xa1、0xa2...等<br>
  data：写入内容，如：0x11，0x22，0x33...等<br>
  nCount：写入内容长度，如：1，代表读取存储器长度，需要和写入内容长度一致<br>
+ 备注：这只是个简易接口，如需提高执行效率，推荐使用ZtlI2C类。<br>
  示例：
 ```java
  ZtlManager.GetInstance().flashWrite(0xa1, 0x11，1);//往0xa1地址写入0x11，长度为1的内容
@@ -1484,6 +1486,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  描述：铁电存储器专用读接口，使用前需要先调用：openZtlI2C()接口<br>
  参数说明：addr：读地址，地址长度为1时，请不要传入大于255的值，否则一切后果自负<br>
  nCount：需要读取的内容长度<br>
+ 备注：这只是个简易接口，如需提高执行效率，推荐使用ZtlI2C类。<br>
  示例：
 ```java
  byte[] bRead = ZtlManager.GetInstance().flashRead(0xa1, 12);//读取0xa1地址中的12位内容；bRead为读取到的内容
@@ -1496,6 +1499,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  参数说明：cmd:芯片中程序代码的命令码<br>
  data：数据内容，如：0x11，0x22，0x33...等<br>
  nCount：写入内容长度，如：1，代表读取存储器长度，需要和写入内容长度一致<br>
+ 备注：这只是个简易接口，如需提高执行效率，推荐使用ZtlI2C类。<br>
  示例：
 ```java
  ZtlManager.GetInstance().chipWrite(0xb1, 0x11，1);//往0xb1地址写入0x11，长度为1的内容
@@ -1504,10 +1508,10 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  ## 加密芯片专用读接口
 
  函数：public byte[] chipRead(int cmd, int ncount)<br>
- 描述：加密芯片专用读接口，使用前需要先调用：openZtlI2C()接口<br>
+ 描述：加密芯片专用读接口，如果调用写接口后需要马上读取，建议间隔时间为10ms或以上；使用前需要先调用：openZtlI2C()接口<br>
  参数说明：cmd:需要读取的内容，如芯片中代码的命令码，根据命令码返回的数据，如果要直接读取(如上次调用写接口后需要直接获取返回)，需要传入-1<br>
  nCount：需要读取的内容长度<br>
- 备注：如果调用写接口后需要马上读取，建议间隔时间为10ms或以上<br>
+ 备注：这只是个简易接口，如需提高执行效率，推荐使用ZtlI2C类。<br>
  示例：
 ```java
  byte[] bRead = ZtlManager.GetInstance().chipRead(0xb1, 12);//读取0xa1地址中的12位内容；bRead为读取到的内容
