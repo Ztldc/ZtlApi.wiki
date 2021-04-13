@@ -137,6 +137,12 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
   * [获取GPIO值](#获取GPIO值)
   * [设置GPIO方向](#设置GPIO方向)
   * [获取GPIO方向](#获取GPIO方向)
+  * [打开器件存储器](#打开器件存储器)
+  * [铁电存储器专用写接口](#铁电存储器专用写接口)
+  * [铁电存储器专用读接口](#铁电存储器专用读接口)
+  * [加密芯片专用写接口](#加密芯片专用写接口)
+  * [加密芯片专用读接口](#加密芯片专用读接口)
+  * [关闭铁电存储器](#关闭铁电存储器)
 
 * 6 [媒体](#媒体)
   * [获取系统最大音量](#获取系统最大音量)
@@ -1444,6 +1450,76 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  示例：
 ```java
  String direction = ZtlManager.GetInstance().getGpioDirection("GPIO7_A5");//direction 为 GPIO7_A5 的方向值
+```
+
+ ## 打开器件存储器
+
+ 函数：public boolean openZtlI2C(String filePath, int chipID, int addrLen)<br>
+ 描述：打开器件存储器<br>
+ 参数说明：filePath:器件存储器节点名称，如："/dev/i2c-1"<br>
+ chipID：写入的i2c器件地址，注意不要跟系统的起冲突，否则会导致系统加密校验失败起不来<br>
+ addrLen：写入的地址长度，比如RC16就是1位地址长度(支持读取8位地址，也就是你只能在read接口和write接口参数1里传入0-255),RC128就是2位地址长度.具体看器件文档)<br>
+ 返回值：true：打开成功；false：打开失败<br>
+ 示例：
+```java
+ boolean openI2C = ZtlManager.GetInstance().openZtlI2C("/dev/i2c-1", 0x30, 1);
+//openI2C位打开返回的结果；"/dev/i2c-1"为器件节点名称；0x30为器件地址；1为写入地址位长度
+```
+
+ ## 铁电存储器专用写接口
+
+ 函数：public void flashWrite(int addr, byte[]data, int nCount)<br>
+ 描述：铁电存储器专用写接口，使用前需要先调用：openZtlI2C()接口<br>
+ 参数说明：addr：写入的地址，如：0xa1、0xa2...等<br>
+ data：写入内容，如：0x11，0x22，0x33...等<br>
+ nCount：写入内容长度，如：1，代表读取存储器长度，需要和写入内容长度一致<br>
+ 示例：
+```java
+ ZtlManager.GetInstance().flashWrite(0xa1, 0x11，1);//往0xa1地址写入0x11，长度为1的内容
+```
+
+ ## 铁电存储器专用读接口
+
+ 函数：public byte[] flashRead(int addr, int nCount)<br>
+ 描述：铁电存储器专用读接口，使用前需要先调用：openZtlI2C()接口<br>
+ 参数说明：addr：读地址，地址长度为1时，请不要传入大于255的值，否则一切后果自负<br>
+ nCount：需要读取的内容长度<br>
+ 示例：
+```java
+ byte[] bRead = ZtlManager.GetInstance().flashRead(0xa1, 12);//读取0xa1地址中的12位内容；bRead为读取到的内容
+```
+
+ ## 加密芯片专用写接口
+
+ 函数：public void chipWrite(int cmd, byte[] data, int nCount)<br>
+ 描述：加密芯片专用写接口，使用前需要先调用：openZtlI2C()接口<br>
+ 参数说明：cmd:芯片中程序代码的命令码<br>
+ data：数据内容，如：0x11，0x22，0x33...等<br>
+ nCount：写入内容长度，如：1，代表读取存储器长度，需要和写入内容长度一致<br>
+ 示例：
+```java
+ ZtlManager.GetInstance().chipWrite(0xb1, 0x11，1);//往0xb1地址写入0x11，长度为1的内容
+```
+
+ ## 加密芯片专用读接口
+
+ 函数：public byte[] chipRead(int cmd, int ncount)<br>
+ 描述：加密芯片专用读接口，使用前需要先调用：openZtlI2C()接口<br>
+ 参数说明：cmd:需要读取的内容，如芯片中代码的命令码，根据命令码返回的数据，如果要直接读取(如上次调用写接口后需要直接获取返回)，需要传入-1<br>
+ nCount：需要读取的内容长度<br>
+ 备注：如果调用写接口后需要马上读取，建议间隔时间为10ms或以上<br>
+ 示例：
+```java
+ byte[] bRead = ZtlManager.GetInstance().chipRead(0xb1, 12);//读取0xa1地址中的12位内容；bRead为读取到的内容
+```
+
+ ## 关闭器件存储器
+
+ 函数：public void closeI2C()<br>
+ 描述：关闭器件存储器<br>
+ 示例：
+```java
+ ZtlManager.GetInstance().closeI2C()//关闭器件存储器
 ```
 
 # 媒体
