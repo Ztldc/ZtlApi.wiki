@@ -1521,6 +1521,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
 
  函数：public void closeI2C()<br>
  描述：关闭器件存储器<br>
+ 备注：这只是个简易接口，如需提高执行效率，推荐使用ZtlI2C类。<br>
  示例：
 ```java
  ZtlManager.GetInstance().closeI2C()//关闭器件存储器
