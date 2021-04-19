@@ -1695,5 +1695,5 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
 # 附注
  ## 需要验证系统是否支持的API验证方法
  1：使用adb命令：adb shell pm path com.ztl.helper<br>
-    如果出现：package:/data/app/com.ztl.helper-1/base.apk，则系统支持。<br>
+    如果出现：package:/data/app/com.ztl.helper-1/base.apk，或其他路径，则系统支持。<br>
     如果为空，请联系厂家技术支持。
