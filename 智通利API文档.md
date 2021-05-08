@@ -1173,10 +1173,10 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  描述：获取 Android 系统当前连接的网络类型<br>
  备注：一般用于检测 wifi 和以太网同时连接时判断连接的是哪个网络。<br>
  需要申请权限：android:name="android.permission.ACCESS_NETWORK_STATE"<br>
- 参数说明：返回值：Android设备APv4地址。<br>
+ 参数说明：返回值：-1：未知网络；0：以太网；1：wifi；2：2g；3：3g；4：4g；5：5g<br>
  示例：
 ```java
- int NetWorkType = ZtlManager.GetInstance().getNetWorkType(); //NetWorkType 为返回的当前联网类型
+ int netWorkType = ZtlManager.GetInstance().getNetWorkType(); //NetWorkType 为返回的当前联网类型
 ```
 
  ## 指定wifi掉线重连
