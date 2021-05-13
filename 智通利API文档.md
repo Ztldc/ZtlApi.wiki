@@ -334,7 +334,6 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  描述：重启 Android 系统<br>
  备注：需系统固件支持。 验证方法见文末附注。<br>
  参数说明：delay：传入延迟时间，如不需要延迟，传入0即可<br>
- 注意：在 OTG 连接到电脑的情况下，会导致关机变重启<br>
  示例：
 ```java
  //10 秒后进入重启
