@@ -1,4 +1,4 @@
-# 版本4.6
+# 版本4.9
 
 ## 导入JAR并初始化单件对象
 * 1.导入ZtlManager包
@@ -86,6 +86,8 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
   * [定时开机](#定时开机)
   * [设置系统指定某天定时关机](#设置系统指定某天定时关机)
   * [设置系统指定某天定时开机](#设置系统指定某天定时开机)
+  * [定时重启](#定时重启)
+  * [设置系统指定某天定时重启](#设置系统指定某天定时重启)
 
 * 3 [显示](#显示)
   * [获取屏幕分辨率](#获取屏幕分辨率)
@@ -924,6 +926,28 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
 ```java
  //设置 Android 设备 2020 年 7 月 12 日 12：13 定时开机
  ZtlManager.GetInstance().setPowerOnAlarm(2020, 7, 12, 12, 13, true);
+```
+
+ ## 定时重启
+
+ 函数：public void timingReboot(int hour, int minute, int week, boolean enable)<br>
+ 描述：设置 Android 系统定时重启，可自选周期<br>
+ 参数说明：hour：时(0 <= hour < 24)；minute：分(0 <= minute < 60);<br>week：周期，周日为1，周一为2，周二为4，周三为8，周四为16，周五为32，周六为64。如需自定义周期，可把星期对应的数值相加；<br>enable:使能/关闭定时重启<br>
+ 示例：
+```java
+ //设置 Android 设备 周一至周五中午十二时重启
+ ZtlManager.GetInstance().timingReboot(12, 0, 62, true);
+```
+
+ ## 设置系统指定某天定时重启
+
+ 函数：public void timingRebootAlarm(int year, int month, int day, int hour, int minute, boolean enable)<br>
+ 描述：设置 Android 系统定时重启，执行一次<br>
+ 参数说明：year:年；month：月；day：日；hour：时；minute：分；enable：使能\关闭定时重启<br>
+ 示例：
+```java
+ //设置 Android 设备 2021年5月1日12时重启
+ ZtlManager.GetInstance().timingRebootAlarm(2021, 5, 1, 12, 0, true);
 ```
 
 # 显示
