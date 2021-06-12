@@ -509,6 +509,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
 
  函数：public String getBuildSerial()<br>
  描述：获取 Android 设备生成的序列号<br>
+ 注意：获取到的序列号不保证唯一，如需唯一设备识别码，请使用CPUID，接口为：getDeviceID()<br>
  参数说明：返回值：获取Android设备生成的序列号<br>
  示例：
 ```java
