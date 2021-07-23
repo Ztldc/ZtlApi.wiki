@@ -58,6 +58,8 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
   * [读取看门狗的值](#读取看门狗的值)
   * [设置锁屏](#设置锁屏)
   * [锁屏](#锁屏)
+  * [执行cmd命令并获取返回值](#执行cmd命令并获取返回值)
+  * [执行命令行](#执行命令行)
   * [设置开机自启动](#设置开机自启动)
   * [获取设置的开机自启动APP的包名](#获取设置的开机自启动APP的包名)
   * [获取设置的开机自启动APP的类名](#获取设置的开机自启动APP的类名)
@@ -606,6 +608,25 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  示例：
 ```java
  ZtlManager.GetInstace().lockScreen();//设置Android系统锁屏
+```
+
+ ## 执行cmd命令并获取返回值
+
+ 函数：public static String execRootCmd(String cmd)<br>
+ 描述：执行cmd命令并获取命令返回值<br>
+ 示例：
+```java
+ String strCmd = ZtlManager.GetInstace().execRootCmd("pm path com.ztl.test");//strCmd为获取到的cmd命令返回值
+```
+
+ ## 执行命令行
+
+ 函数：public int execRootCmdSilent(String cmd)<br>
+ 描述：su执行命令行，如su失效，则执行testsu<br>
+ 示例：
+```java
+ int result = ZtlManager.GetInstace().execRootCmdSilent("reboot");
+ //返回值参考：https://blog.csdn.net/qq_35661171/article/details/79096786
 ```
 
  ## 设置开机自启动
