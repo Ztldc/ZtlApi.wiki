@@ -458,6 +458,8 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
 
  函数：public void openUsbDebug(boolean bOpen)<br>
  描述：设置 Android 设备 USB 调试状态<br>
+ 说明：cmd窗口可通过设置节点值实现：adb shell settings put global adb_enabled 0 ；0代表关闭，1代表打开(可用网络adb连接后设置)<br>
+ 官方标准接口：Settings.Secure.putInt(mContext.getContentResolver(), Settings.Secure.ADB_ENABLED, 0);该接口需要程序设置为系统程序。<br>
  参数说明：返回值：true：打开USB调试；false：关闭USB调试<br>
  示例：
 ```java
