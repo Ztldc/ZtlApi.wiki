@@ -88,6 +88,8 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
   * [定时开机](#定时开机)
   * [设置系统指定某天定时关机](#设置系统指定某天定时关机)
   * [设置系统指定某天定时开机](#设置系统指定某天定时开机)
+  * [自定义周期定时关机](#自定义周期定时关机)
+  * [自定义周期定时开机](#自定义周期定时开机)
   * [定时重启](#定时重启)
   * [设置系统指定某天定时重启](#设置系统指定某天定时重启)
 
@@ -952,11 +954,33 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  ZtlManager.GetInstance().setPowerOnAlarm(2020, 7, 12, 12, 13, true);
 ```
 
+ ## 自定义周期定时关机
+
+ 函数：public void setPoweroffCustom(int hour, int minute, int weekDays, boolean bEnable)<br>
+ 描述：设置 Android 系统自定义定时关机<br>
+ 参数说明：hour：时(0 <= hour < 24)；minute：分(0 <= minute < 60)；weekDays：周期，计算周期方式：计算器-程序员-按位计算，一周为七天，第一位为周日(数值为1)，第二位为周一(数值为2)，第三位为周二(数值为4)，第四位为周三(数值为8)，第五位为周四(数值为16)，第六位为周五(数值为32)，第七位为周六(数值为64)，可按照数值相加，来定制自定义周期定时关机，可填入0(代表执行一次)，填入127(代表每天)；bEnable:使能/关闭定时关机<br>
+ 示例：
+```java
+ //设置 Android 设备 周一至周五12：10定时关机
+ ZtlManager.GetInstance().setPoweroffCustom(12, 10, 62, true);
+```
+
+ ## 自定义周期定时开机
+
+ 函数：public void setPoweronCustom(int hour, int minute, int weekDays, boolean bEnable)<br>
+ 描述：设置 Android 系统自定义定时开机<br>
+ 参数说明：hour：时(0 <= hour < 24)；minute：分(0 <= minute < 60)；weekDays：周期，计算周期方式：计算器-程序员-按位计算，一周为七天，第一位为周日(数值为1)，第二位为周一(数值为2)，第三位为周二(数值为4)，第四位为周三(数值为8)，第五位为周四(数值为16)，第六位为周五(数值为32)，第七位为周六(数值为64)，可按照数值相加，来定制自定义周期定时关机，可填入0(代表执行一次)，填入127(代表每天)；bEnable:使能/关闭定时开机<br>
+ 示例：
+```java
+ //设置 Android 设备 周一至周五12：11定时开机
+ ZtlManager.GetInstance().setPoweroffCustom(12, 11, 62, true);
+```
+
  ## 定时重启
 
  函数：public void timingReboot(int hour, int minute, int week, boolean enable)<br>
  描述：设置 Android 系统定时重启，可自选周期<br>
- 参数说明：hour：时(0 <= hour < 24)；minute：分(0 <= minute < 60);<br>week：周期，周日为1，周一为2，周二为4，周三为8，周四为16，周五为32，周六为64。如需自定义周期，可把星期对应的数值相加；<br>enable:使能/关闭定时重启<br>
+ 参数说明：hour：时(0 <= hour < 24)；minute：分(0 <= minute < 60);<br>week：周期，计算周期方式：计算器-程序员-按位计算，一周为七天，第一位为周日(数值为1)，第二位为周一(数值为2)，第三位为周二(数值为4)，第四位为周三(数值为8)，第五位为周四(数值为16)，第六位为周五(数值为32)，第七位为周六(数值为64)，可按照数值相加，来定制自定义周期定时重启，可填入0(代表执行一次)，填入127(代表每天)；<br>enable:使能/关闭定时重启<br>
  示例：
 ```java
  //设置 Android 设备 周一至周五中午十二时重启
