@@ -848,11 +848,11 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  函数：public void setSystemTime(long timeinmili)<br>
  描述：设置 Android 设备系统日期与时间。<br>
  备注：需系统固件支持。 验证方法见文末附注。<br>
- 参数说明：timeinmili：传入需要设置的时间即可(时间戳)。<br>
+ 参数说明：timeinmili：传入需要设置的时间即可(毫秒)。<br>
  示例：
 ```java
  //设置 Android 设备系统日期时间为 2020 年 10 月 10 日 10 时 10 分
- long setTime = 1602295800;
+ long setTime = 1602295800000;
  ZtlManager.GetInstance().setSystemTime(setTime);
 ```
 
