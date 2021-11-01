@@ -1289,7 +1289,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  函数：public void openAp(String ssid, String psw)<br>
  描述：设置 Android 设备打开热点。<br>
  备注：需系统固件支持。 验证方法见文末附注。<br>
- 说明：API 设置的热点名称并不会自动加任何东西。只有固件修改才会，适用于批量生产。<br>
+ 说明：API 设置的热点名称如果小于6位，会自动在后面添加6位MAC地址，如果热点名称大于6位，不会自动加任何东西。<br>
  可通过固件修改工具修改 build.prop 来设置开机启动热点功能，用法如下： persist.ztl.openap=ZTL/123456789 就会生成 ZTL-MAC(后三位)的热点，密码 123456789<br>
  参数说明：ssid：热点名称；psw：热点密码。<br>
  示例：
