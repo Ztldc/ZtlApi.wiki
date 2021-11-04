@@ -73,8 +73,6 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
   * [取消守护进程](#取消守护进程)
   * [保活某个服务](#保活某个服务)
   * [取消保活某个服务](#取消保活某个服务)
-  * [硬件看门狗喂狗](#硬件看门狗喂狗)
-  * [关闭硬件看门狗喂狗](#关闭硬件看门狗喂狗)
   * [硬件看门狗](#APP使用硬件看门狗)
 
 * 2 [时间](#时间)
@@ -815,26 +813,6 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
 ```java
  //取消保活服务
  ZtlManager.GetInstance().unKeepService();
-```
-
- ## 硬件看门狗喂狗
-
-  函数：public void feedHardwareWatchDog()<br>
-  描述：硬件看门狗喂狗，需要先执行WatchDog()接口<br>
-  示例：
-```java
- //硬件看门狗喂狗
- ZtlManager.GetInstance().feedHardwareWatchDog();
-```
-
- ## 关闭硬件看门狗喂狗
-
-  函数：public void closeHardwareWatchDog()<br>
-  描述：关闭硬件看门狗喂狗功能<br>
-  示例：
-```java
- //关闭硬件看门狗喂狗
- ZtlManager.GetInstance().closeHardwareWatchDog();
 ```
 
  ## APP使用硬件看门狗
