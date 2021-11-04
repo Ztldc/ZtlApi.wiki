@@ -110,6 +110,8 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
   * [降低亮度值](#降低亮度值)
   * [设置系统亮度](#设置系统亮度)
   * [设置屏幕方向](#设置屏幕方向)
+  * [设置副屏方向](#设置副屏方向)
+  * [设置多屏幕方向](#设置多屏幕方向)
   * [获取屏幕方向](#获取屏幕方向)
   * [设置触摸方向](#设置触摸方向)
   * [获取触摸方向](#获取触摸方向)
@@ -158,6 +160,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
   * [关闭器件存储器](#关闭器件存储器)
   * [禁止卸载app](#禁止卸载app)
   * [获取禁止卸载APP的包名](#获取禁止卸载APP的包名)
+  * [获取ADC数值](#获取ADC数值)
 
 * 6 [媒体](#媒体)
   * [获取系统最大音量](#获取系统最大音量)
@@ -1208,14 +1211,49 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  ZtlManager.GetInstance().setDisplayOrientation(90);
 ```
 
+ ## 设置副屏方向
+
+ 函数：public void setExtendDisplayOrientation(int rotation)<br>
+ 描述：设置 Android 系统副屏显示方向<br>
+ 备注：一般用于固件默认方向和实际屏幕不一致时使用。当 app 需要适应屏幕方向时，推荐 app 做处理而不是旋转整个系统。<br>
+ 参数说明：rotation：0：0度；90：90度(默认角度旋转90度)；180：180度(默认角度旋转180度)；270：270度(默认角度旋转270度)。<br>
+ 示例：
+```java
+ //设置 Android 系统副屏方向旋转 90 度
+ ZtlManager.GetInstance().setExtendDisplayOrientation(90);
+```
+
+ ## 设置多屏幕方向
+
+ 函数：public int setDisplayOrientation(int screen, int rotation)<br>
+ 描述：设置 Android 系统多屏幕方向<br>
+ 备注：一般用于固件默认方向和实际屏幕不一致时使用。当 app 需要适应屏幕方向时，推荐 app 做处理而不是旋转整个系统。<br>
+ 参数说明：screen：要设置的屏幕：0：主屏；1：副屏1；2：副屏2...以此类推，-1为同时显示；<br>
+ rotation：0：0度；90：90度(默认角度旋转90度)；180：180度(默认角度旋转180度)；270：270度(默认角度旋转270度)。<br>
+ 返回值：-1：不支持；0：设置成功
+ 示例：
+```java
+ //设置 Android 系统所有屏幕方向旋转 90 度
+ int value = ZtlManager.GetInstance().setDisplayOrientation(-1, 90);
+```
+
  ## 获取屏幕方向
 
- 函数：public int getDisplayOrientation()<br>
+ 函数：接口1：public int getDisplayOrientation()<br>
  描述：获取 Android 系统屏幕显示方向<br>
  参数说明：返回值：0：当前屏幕方向为0度；90：当前屏幕方向为90度；180：当前屏幕方向为180度；270：当前屏幕方向为270度。<br>
  示例：
 ```java
  int rotation = ZtlManager.GetInstance().getDisplayOrientation(); //rotation 为获取到的 Android 系统屏幕显示方向
+```
+
+ 函数：接口2：public int getDisplayOrientation(int screen)<br>
+ 描述：获取 Android 系统指定屏幕显示方向<br>
+ 参数说明：返回值：-1：不支持此功能；0：当前屏幕方向为0度；90：当前屏幕方向为90度；180：当前屏幕方向为180度；270：当前屏幕方向为270度。<br>
+ screen：0：获取主屏方向；1：获取副屏1屏幕方向；2：获取副屏2屏幕方向<br>
+ 示例：
+```java
+ int rotation = ZtlManager.GetInstance().getDisplayOrientation(0); //rotation 为获取到的 Android 系统主屏显示方向
 ```
 
  ## 设置触摸方向
@@ -1513,7 +1551,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
 
  ## 设置APN
 
- 函数：  public  void setAPN(String apn)<br>
+ 函数：public void setAPN(String apn)<br>
  描述：设置指定的APN<br>
  备注：注意：设置前应使用hasAPN接口查询系统是否支持这个接口和是否已存在此APN<br>
  参数说明：要设置的APN<br>
@@ -1524,7 +1562,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
 
  ## 查询APN是否存在
 
- 函数：    public String hasAPN(String apn)
+ 函数：public String hasAPN(String apn)
  描述：查询指定的APN是否存在<br>
  备注：查询apn是否存在<br>
  参数说明：要查询的APN<br>
@@ -1726,6 +1764,16 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  示例：
 ```java
  string uninstallpkg = ZtlManager.GetInstance().getUninstallPackage();//uninstallpkg为获取禁止卸载app的包名
+```
+
+ ## 获取ADC数值
+
+ 函数：public String getADCValue()<br>
+ 描述：获取ADC数值<br>
+ 参数说明：返回值：获取到的ADC数值<br>
+ 示例：
+```java
+ string ADCValue = ZtlManager.GetInstance().getADCValue();//ADCValue为获取到的ADC数值
 ```
 
 # 媒体
