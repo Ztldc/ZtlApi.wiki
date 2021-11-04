@@ -72,7 +72,9 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
   * [守护进程](#守护进程)
   * [取消守护进程](#取消守护进程)
   * [保活某个服务](#保活某个服务)
-  * [取消保活某个服务](#取消保活某个服务)关闭硬件看门狗喂狗
+  * [取消保活某个服务](#取消保活某个服务)
+  * [硬件看门狗喂狗](#硬件看门狗喂狗)
+  * [关闭硬件看门狗喂狗](#关闭硬件看门狗喂狗)
   * [硬件看门狗](#APP使用硬件看门狗)
 
 * 2 [时间](#时间)
@@ -115,6 +117,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
   * [设置分辨率](#设置分辨率)
   * [设置桌面壁纸](#设置桌面壁纸)
   * [设置字体大小](#设置字体大小)
+  * [获取固件所支持的屏幕个数](#获取固件所支持的屏幕个数)
 
 * 4 [网络](#网络)
   * [获取MAC地址](#获取MAC地址)
@@ -153,6 +156,8 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
   * [加密芯片专用写接口](#加密芯片专用写接口)
   * [加密芯片专用读接口](#加密芯片专用读接口)
   * [关闭器件存储器](#关闭器件存储器)
+  * [禁止卸载app](#禁止卸载app)
+  * [获取禁止卸载APP的包名](#获取禁止卸载APP的包名)
 
 * 6 [媒体](#媒体)
   * [获取系统最大音量](#获取系统最大音量)
@@ -745,7 +750,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
 
  ## 守护进程
 
- 函数：public void keepActivity(String pkgName)<br>
+ 函数：接口1：public void keepActivity(String pkgName)<br>
  备注：需要验证系统是否支持；验证方法：adb shell pm path com.ztl.appservice<br>
  描述：保持APP置顶状态。在程序被切换到后台或关闭时，自动返回或启动该 app。保持该 app 在前端。用于售货机 ATM 广告机 等必须保活的应用。当需要打开系统设置界面或运行其他 app 暂时进行其他设置时，请先调用取消接口。否则会一直保持 app 置顶导致无法操作。<br>
  参数说明：pkgName：需要保持置顶的APP<br>
@@ -753,6 +758,16 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
 ```java
  //保持包名为"com.dc.test"的 APP 置顶状态
  ZtlManager.GetInstance().keepActivity("com.dc.test");
+```
+
+ 函数：接口2：public void keepActivity(String pkgName, int sec)<br>
+ 备注：需要验证系统是否支持；验证方法：adb shell pm path com.ztl.appservice<br>
+ 描述：保持APP置顶状态。在程序被切换到后台或关闭时，自动返回或启动该 app。保持该 app 在前端。用于售货机 ATM 广告机 等必须保活的应用。当需要打开系统设置界面或运行其他 app 暂时进行其他设置时，请先调用取消接口。否则会一直保持 app 置顶导致无法操作。<br>
+ 参数说明：pkgName：需要保持置顶的APP;sec:设置保活时间，最低为2，如设置为2，会在守护程序退出后2s后进行拉起。<br>
+ 示例：
+```java
+ //保持包名为"com.dc.test"的 APP 置顶状态，设置保活时间为2s
+ ZtlManager.GetInstance().keepActivity("com.dc.test", 2);
 ```
 
  ## 取消守护进程
@@ -768,7 +783,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
 
  ## 保活某个服务
 
- 函数：public void keepService(String packageName, String service)<br>
+ 函数：接口1：public void keepService(String packageName, String service)<br>
  备注：需要验证系统是否支持；验证方法：adb shell pm path com.ztl.appservice<br>
  描述：保活某个服务，不被系统回收。<br>
  参数说明：packageName：保活服务的APP包名；service：需要保活的服务。<br>
@@ -776,6 +791,16 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
 ```java
  //保活服务"com.dc.test.testService"不被系统回收
  ZtlManager.GetInstance().keepService("com.dc.test", "com.dc.test.testService");
+```
+
+ 函数：接口2：public void keepService(String packageName, String service, int sec)<br>
+ 备注：需要验证系统是否支持；验证方法：adb shell pm path com.ztl.appservice<br>
+ 描述：保活某个服务，不被系统回收。<br>
+ 参数说明：packageName：保活服务的APP包名；service：需要保活的服务;sec:设置保活时间，最低为2s<br>
+ 示例：
+```java
+ //保活服务"com.dc.test.testService"不被系统回收，设置每2s检测一次
+ ZtlManager.GetInstance().keepService("com.dc.test", "com.dc.test.testService", 2);
 ```
 
  ## 取消保活某个服务
@@ -1016,7 +1041,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  示例：
 ```java
  //设置 Android 设备 周一至周五12：11定时开机
- ZtlManager.GetInstance().setPoweroffCustom(12, 11, 62, true);
+ ZtlManager.GetInstance().setPoweronCustom(12, 11, 62, true);
 ```
 
  ## 定时重启
@@ -1256,6 +1281,16 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  示例：
 ```java
  ZtlManager.GetInstace().setFontSize(4);//设置Android系统字体为最大显示
+```
+
+ ## 获取固件所支持的屏幕个数
+
+ 函数：public int getDisplayCount()<br>
+ 描述：获取固件所支持的屏幕个数<br>
+ 参数说明：返回值：获取支持显示屏幕个数<br>
+ 示例：
+```java
+ int count = ZtlManager.GetInstace().getDisplayCount();//count为获取固件支持屏幕个数
 ```
 
 # 网络
@@ -1671,6 +1706,26 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  示例：
 ```java
  ZtlManager.GetInstance().closeI2C()//关闭器件存储器
+```
+
+ ## 禁止卸载app
+
+ 函数：public int setUninstallPackage(String packageS)<br>
+ 描述：设置后，不可将app拖动至卸载框卸载。<br>
+ 参数说明：-1：系统不支持；1：设置成功；-2：设置失败；-3：异常错误<br>
+ 示例：
+```java
+ int installok = ZtlManager.GetInstance().setUninstallPackage("com.ztl.test");//设置com.ztl.test禁止卸载，installok为返回参数
+```
+
+ ## 获取禁止卸载APP的包名
+
+ 函数：public String getUninstallPackage()<br>
+ 描述：获取setUninstallPackage()接口设置的不可卸载app的包名<br>
+ 参数说明：返回值：禁止卸载app包名；1：系统不支持；error：异常错误<br>
+ 示例：
+```java
+ string uninstallpkg = ZtlManager.GetInstance().getUninstallPackage();//uninstallpkg为获取禁止卸载app的包名
 ```
 
 # 媒体
