@@ -72,7 +72,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
   * [守护进程](#守护进程)
   * [取消守护进程](#取消守护进程)
   * [保活某个服务](#保活某个服务)
-  * [取消保活某个服务](#取消保活某个服务)
+  * [取消保活某个服务](#取消保活某个服务)关闭硬件看门狗喂狗
   * [硬件看门狗](#APP使用硬件看门狗)
 
 * 2 [时间](#时间)
@@ -789,9 +789,29 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  ZtlManager.GetInstance().unKeepService();
 ```
 
+ ## 硬件看门狗喂狗
+
+  函数：public void feedHardwareWatchDog()<br>
+  描述：硬件看门狗喂狗，需要先执行WatchDog()接口<br>
+  示例：
+```java
+ //硬件看门狗喂狗
+ ZtlManager.GetInstance().feedHardwareWatchDog();
+```
+
+ ## 关闭硬件看门狗喂狗
+
+  函数：public void closeHardwareWatchDog()<br>
+  描述：关闭硬件看门狗喂狗功能<br>
+  示例：
+```java
+ //关闭硬件看门狗喂狗
+ ZtlManager.GetInstance().closeHardwareWatchDog();
+```
+
  ## APP使用硬件看门狗
 
- 函数：    public void WatchDog()<br>
+  函数：public void WatchDog()<br>
   描述：APP使用硬件看门狗，自动禁止系统喂狗<br>
   备注：<br>
   1.硬件要支持<br>
@@ -800,7 +820,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
   4.调用此接口，系统自动停止喂狗，由用户自己喂狗，不继续喂狗，系统会自动重启（200秒左右，具体时间按实际为准）<br>
   5.调此接口就是喂狗一次，需要重复调用，建议20秒喂一次<br>
   6.要把板子的跳线帽拔掉，才启用看门狗，不拔，看门狗无效，不会重启系统<br>
- 
+  说明：调用此接口后，继续调用feedHardwareWatchDog();即可进行app喂狗
  示例：
 ```java
  ZtlManager.GetInstance().WatchDog();
