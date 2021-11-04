@@ -73,6 +73,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
   * [取消守护进程](#取消守护进程)
   * [保活某个服务](#保活某个服务)
   * [取消保活某个服务](#取消保活某个服务)
+  * [硬件看门狗](#APP使用硬件看门狗)
 
 * 2 [时间](#时间)
   * [获取系统日期](#获取系统日期)
@@ -134,6 +135,9 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
   * [获取SIM卡ICCID信息](#获取SIM卡ICCID信息)
   * [获取SIM卡IMSI信息](#获取SIM卡IMSI信息)
   * [获取SIM卡运营商信息](#获取SIM卡运营商信息)
+  * [获取4G模块基带版本信息](#获取4G模块基带版本信息)
+  * [设置APN](#设置APN)
+  * [查询APN](#查询APN是否存在)
 
 * 5 [文件](#文件)
   * [获取文件后缀名](#获取文件后缀名)
@@ -785,6 +789,23 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  ZtlManager.GetInstance().unKeepService();
 ```
 
+ ## APP使用硬件看门狗
+
+ 函数：    public void WatchDog()<br>
+  描述：APP使用硬件看门狗，自动禁止系统喂狗<br>
+  备注：<br>
+  1.硬件要支持<br>
+  2.系统要支持（设置-其他设置 版本号大于等于 20211029）<br>
+  3.系统开机默认是系统自动喂狗<br>
+  4.调用此接口，系统自动停止喂狗，由用户自己喂狗，不继续喂狗，系统会自动重启（200秒左右，具体时间按实际为准）<br>
+  5.调此接口就是喂狗一次，需要重复调用，建议20秒喂一次<br>
+  6.要把板子的跳线帽拔掉，才启用看门狗，不拔，看门狗无效，不会重启系统<br>
+ 
+ 示例：
+```java
+ ZtlManager.GetInstance().WatchDog();
+```
+
 # 时间
 
  ## 获取系统日期
@@ -1423,6 +1444,38 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  String simOperator = ZtlManager.GetInstance().getSimOperator(); //simOperator 为获取到的 Android 系统 SIM 卡的运营商信息
 ```
 
+ ## 获取4G模块基带版本信息
+
+ 函数：public String getBaseBand()<br>
+ 描述：获取4G模块基带版本信息<br>
+ 参数说明：返回值：4G模块基带版本信息<br>
+ 示例：
+```java
+ String strBand = ZtlManager.GetInstance().getBaseBand(); 
+```
+
+ ## 设置APN
+
+ 函数：  public  void setAPN(String apn)<br>
+ 描述：设置指定的APN<br>
+ 备注：注意：设置前应使用hasAPN接口查询系统是否支持这个接口和是否已存在此APN<br>
+ 参数说明：要设置的APN<br>
+ 示例：
+```java
+ ZtlManager.GetInstance().setAPN("cnmet"); //设置cnmet
+```
+
+ ## 查询APN是否存在
+
+ 函数：    public String hasAPN(String apn)
+ 描述：查询指定的APN是否存在<br>
+ 备注：查询apn是否存在<br>
+ 参数说明：要查询的APN<br>
+ 返回值：null表示没有初始化API或系统没有这接口,“-1”，不存在，其他已存在<br>
+ 示例：
+```java
+ String flag = ZtlManager.GetInstance().hasAPN("cnmet"); //查询cnmet是否存在
+```
 # 文件
 
  ## 获取文件后缀名
