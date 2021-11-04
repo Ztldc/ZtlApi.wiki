@@ -1,4 +1,4 @@
-# 版本4.9
+# 版本6.3
 
 ## 导入JAR并初始化单件对象
 * 1.导入ZtlManager包
@@ -934,7 +934,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  函数：public void setSchedulePowerOff(int hour, int minute, boolean enableSchedulPowerOff)<br>
  描述：设置 Android 系统定时关机，有效期为每天<br>
  参数说明：hour：时(0 <= hour < 24)；minute：分(0 <= minute < 60);enableSchedulPowerOff:使能/关闭定时关机<br>
- 备注：使能或者关闭定时开关机功能，直接设置第三个参数为true(使能)/false(关闭)<br>
+ 备注：使能或者关闭定时开关机功能，直接设置第三个参数为true(使能)/false(关闭)---**该接口已废弃，推荐使用新接口**：setPoweroffEveryday()；参数不变<br>
  示例：
 ```java
  //设置 Android 设备 12：10 每天定时关机
@@ -946,7 +946,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  函数：public void setSchedulePowerOn(int hour, int minute, boolean enableSchedulPowerOn)<br>
  描述：设置 Android 系统定时开机，有效期为每天<br>
  参数说明：hour：时(0 <= hour < 24)；minute：分(0 <= minute < 60);enableSchedulPowerOn:使能/关闭定时开机<br>
- 备注：使能或者关闭定时开关机功能，直接设置第三个参数为true(使能)/false(关闭)<br>
+ 备注：使能或者关闭定时开关机功能，直接设置第三个参数为true(使能)/false(关闭)---**该接口已废弃，推荐使用新接口**：setPoweronEveryday()；参数不变<br>
  示例：
 ```java
  //设置 Android 设备 12：11 每天定时开机
@@ -958,6 +958,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  函数：public void setPowerOffAlarm(int year, int month, int day, int hour, int minute, boolean enableSchedulPowerOff)<br>
  描述：设置 Android 系统定时关机，有效期为一次性<br>
  参数说明：year：年；month：月；day：日；hour：时(0 <= hour < 24)；minute：分(0 <= minute < 60);enableSchedulPowerOff:使能/关闭定时关机<br>
+ 说明：**该接口已废弃，推荐使用新接口**：setPoweroffOnce()；参数不变<br>
  示例：
 ```java
  //设置 Android 设备 2020 年 7 月 12 日 12：12 定时关机
@@ -969,6 +970,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  函数：public void setPowerOnAlarm(int year, int month, int day, int hour, int minute, boolean enableSchedulPowerOn)<br>
  描述：设置 Android 系统定时开机，有效期为一次性<br>
  参数说明：year：年；month：月；day：日；hour：时(0 <= hour < 24)；minute：分(0 <= minute < 60);enableSchedulPowerOn:使能/关闭定时开机<br>
+ 说明：**该接口已废弃，推荐使用新接口**：setPoweronOnce()；参数不变<br>
  示例：
 ```java
  //设置 Android 设备 2020 年 7 月 12 日 12：13 定时开机
@@ -1742,11 +1744,11 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
 
  函数：public void setCameraOrientation(int orientation)<br>
  描述：仅对 Android 系统相机 app 有效。<br>
- 参数说明：orientation：0：0度；1：相机方向顺时针旋转90度；2：相机方向顺时针旋转180度；3：相机方向顺时针旋转270度。<br>
+ 参数说明：orientation：0：0度；90：相机方向顺时针旋转90度；180：相机方向顺时针旋转180度；270：相机方向顺时针旋转270度。<br>
  示例：
 ```java
  //设置 Android 系统相机方向顺时针旋转 90 度
- ZtlManager.GetInstance().setCameraOrientation(1);
+ ZtlManager.GetInstance().setCameraOrientation(90);
 ```
 
  ## 获取相机方向
