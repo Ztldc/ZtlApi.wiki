@@ -130,7 +130,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
   * [关闭热点](#关闭热点)
   * [获取指定网络的IPv4地址](#获取指定网络的IPv4地址)
   * [设置以太网配置信息](#设置以太网配置信息)
-  * [设置以太网配置信息多网卡设置（需要其他设置版本大于等20220121）](#设置以太网配置信息多网卡设置（需要其他设置版本大于等20220121）)
+  * [设置以太网配置信息多网卡设置](#设置以太网配置信息多网卡设置（需要其他设置版本大于等20220121）)
   * [设置WIFI配置信息](#设置WIFI配置信息)
   * [设置WIFI热点](#设置WIFI热点)
   * [启用或禁用4G模块断线自动重连](#启用或禁用4G模块断线自动重连)
@@ -1427,7 +1427,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
  ZtlManager.GetInstance().setEthIP(false, "192.168.101.112", "255.255.255.0", "192.168.101.5", "192.168.101.1", "192.168.101.2");
 ```
 
- ## 设置以太网配置信息多网卡设置（需要其他设置版本大于等20220121）
+ ## 设置以太网配置信息多网卡设置
 
  函数：public void setEthIP(boolean bStatic,String name, String ip, String mask, String gate， String dns, String dns2)<br>
  描述：设置 Android 设备以太网模式与配置信息，如以太网 ip 地址等。<br>
