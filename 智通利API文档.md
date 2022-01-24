@@ -1431,7 +1431,7 @@ ZtlManager.GetInstance().getDeviceVersion();//获取设备版本
 
  函数：public void setEthIP(boolean bStatic,String name, String ip, String mask, String gate， String dns, String dns2)<br>
  描述：设置 Android 设备以太网模式与配置信息，如以太网 ip 地址等。<br>
- 备注：需系统固件支持。 验证方法见文末附注。（需要其他设置版本大于等20220121）<br>
+ 备注：需系统固件支持。（设置，其他设置，检测更新，版本大于等20220121）<br>
  说明：如果需要设置动态获取，第一个参数传入false和网卡名称，其他参数传入null即可。<br>
  参数说明：bStatic：true：静态地址；false：动态获取。name：网卡名称。ip：需要设置的IP地址。mask：需要设置的子网掩码。gate：需要设置的网关。dns：需要设置的dns1。dns2：需要设置的dns2。<br>
  示例：
